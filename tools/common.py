@@ -266,12 +266,13 @@ def quote_form(biz, options_html, vehicle=False, service_label='Service needed',
 '''
 
 
-def phero(h1, p, crumbs=None):
+def phero(h1, p, crumbs=None, bg_html=''):
     c = ''
     if crumbs:
         c = ('<nav class="crumbs" aria-label="Breadcrumb">' + ' / '.join(f'<a href="{h}">{t}</a>' for t, h in crumbs[:-1])
              + (' / ' if len(crumbs) > 1 else '') + f'<span aria-current="page">{crumbs[-1][0]}</span></nav>')
-    return f'<section class="phero"><div class="wrap">{c}<h1>{h1}</h1><p>{p}</p></div></section>\n'
+    cls = ' has-img' if bg_html else ''
+    return f'<section class="phero{cls}">{bg_html}<div class="wrap">{c}<h1>{h1}</h1><p>{p}</p></div></section>\n'
 
 
 def steps_grid(steps):

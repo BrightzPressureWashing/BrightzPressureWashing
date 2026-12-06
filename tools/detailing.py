@@ -93,51 +93,43 @@ def trust_strip():
     return '<div class="trust"><div class="wrap"><ul>' + ''.join(f'<li>{IC["check"]}<span>{i}</span></li>' for i in items) + '</ul></div></div>\n'
 
 
-# Free stock photos from Unsplash (https://unsplash.com/license). Linked from Unsplash's image servers,
-# so no files live in the repo. The branded graphic stays underneath as a fallback if a photo fails to load.
-# Replace with the owner's own photos when available: set 'src' to a path like 'media/exterior.webp'.
-PHOTOS = {
- 'exterior-detailing': dict(photo='photo-1694678505383-676d78ea3b96', name='Nik', user='helloimnik',
-                            alt='Hand washing a car with a sponge'),
- 'interior-detailing': dict(photo='photo-1771491237218-cbd4a707497e', name='Luay Barani', user='luaybarani',
-                            alt='Detailer cleaning the dashboard of a classic car'),
- 'full-detailing': dict(photo='photo-1607860108855-64acf2078ed9', name='Brad Starkey', user='bradstarkey',
-                        alt='Water being splashed over a black coupe during a wash'),
- 'paint-protection': dict(photo='photo-1652987086612-d948b775d358', name='David Glessner', user='davidglessnerworks',
-                          alt='Technician working on a car finish in a garage'),
-}
+# AI-generated photos (Hugging Face Z-Image-Turbo) stored in a public dataset and linked from there.
+# To host them on this site instead, save each file as media/db-<name>.webp (hero, exterior, interior, full,
+# protection, wheels, about, packages, care). The build prefers a local file when it exists.
+import pathlib
+IMG_BASE = 'https://huggingface.co/datasets/Lalfano/detail-buddy-site-images/resolve/main/'
+SVC_IMG = {'exterior-detailing': 'exterior', 'interior-detailing': 'interior', 'full-detailing': 'full', 'paint-protection': 'protection'}
+ALT = {'hero': 'Glossy blue sedan in a clean detailing garage', 'exterior': 'Car hood covered in foam during a hand wash',
+       'interior': 'Spotless black leather car interior', 'full': 'Freshly detailed SUV gleaming in a garage',
+       'protection': 'Water beading on freshly coated paint', 'wheels': 'Clean alloy wheel with water drops',
+       'about': 'Gloved hands polishing a car door', 'packages': 'Orange sports coupe at sunset', 'care': 'Microfiber towels and car care sprays'}
 
 
-def _u(photo, w, h):
-    return f'https://images.unsplash.com/{photo}?ixlib=rb-4.1.0&q=75&fm=jpg&w={w}&h={h}&fit=crop&crop=entropy&auto=format'
+def img_src(name):
+    local = pathlib.Path(__file__).resolve().parent.parent / 'media' / f'db-{name}.webp'
+    return f'{UP}media/db-{name}.webp' if local.exists() else f'{IMG_BASE}{name}.webp'
 
 
-def art(s, size=64):
-    ph = PHOTOS.get(s['slug'])
-    base = f'<span class="orb"></span><span class="ic">{svg(s["icon"], size, 1.6)}</span>'
-    if not ph:
-        return f'<div class="svc-art tone{s["tone"]}" aria-hidden="true">{base}</div>'
-    img = (f'<img class="ph-img" src="{_u(ph["photo"], 900, 675)}" srcset="{_u(ph["photo"], 600, 450)} 600w, {_u(ph["photo"], 1200, 900)} 1200w" '
-           f'sizes="(max-width:760px) 100vw, 33vw" width="900" height="675" alt="{esc(ph["alt"])}" loading="lazy" decoding="async">')
-    return f'<div class="svc-art tone{s["tone"]}"><div class="fallback" aria-hidden="true">{base}</div>{img}</div>'
+def bg(name, prio=False):
+    """Decorative background photo. Removes itself if it fails to load, leaving the gradient behind it."""
+    load = 'fetchpriority="high"' if prio else 'loading="lazy" decoding="async"'
+    return f'<img class="bg" src="{img_src(name)}" alt="" {load} onerror="this.remove()">'
 
 
-def credits_html():
-    links = ', '.join(f'<a href="https://unsplash.com/@{p["user"]}?utm_source=detail_buddy&amp;utm_medium=referral">{p["name"]}</a>' for p in PHOTOS.values())
-    return f'Photos by {links} on <a href="https://unsplash.com/?utm_source=detail_buddy&amp;utm_medium=referral">Unsplash</a>.'
+def shot(name, tone=1, icon='spark', cls=''):
+    """Framed photo with a gradient fallback underneath."""
+    return (f'<div class="shot tone{tone} {cls}"><span class="fb" aria-hidden="true">{svg(icon, 64, 1.4)}</span>'
+            f'<img src="{img_src(name)}" alt="{esc(ALT[name])}" width="1280" height="960" loading="lazy" decoding="async" onerror="this.remove()"></div>')
 
 
-S['credits'] = credits_html()
+def tile(s):
+    return (f'<a class="tile tone{s["tone"]} reveal" href="{s["slug"]}.html"><span class="fb" aria-hidden="true">{svg(s["icon"], 72, 1.4)}</span>'
+            f'{bg(SVC_IMG[s["slug"]])}<h3>{s["short"]}</h3><p>{s["blurb"]}</p><span class="more">Learn more {IC["arrow"]}</span></a>')
 
 
 def service_cards(cls='g4', items=None):
-    out = f'<div class="grid {cls}">'
-    for s in (items or SERVICES):
-        out += f'''<a class="card svc reveal" href="{s['slug']}.html">
-{art(s)}
-<div class="body"><h3>{s['short']}</h3><p>{s['blurb']}</p><span class="more">Learn more {IC['arrow']}</span></div>
-</a>'''
-    return out + '</div>'
+    cols = 't3' if cls == 'g3' else 't2'
+    return f'<div class="tiles {cols}">' + ''.join(tile(s) for s in (items or SERVICES)) + '</div>'
 
 
 def tier_cards():
@@ -153,12 +145,6 @@ def tier_cards():
     return out + '</div>'
 
 
-def sparkles():
-    star = '<path d="M12 0c.7 6.500 5.500 11.300 12 12-6.500.7-11.300 5.500-12 12-.7-6.500-5.500-11.300-12-12C6.500 11.300 11.300 6.500 12 0z"/>'
-    spots = [(6, 12, 34, 0), (86, 8, 24, .8), (92, 62, 30, 1.6), (4, 70, 20, 2.2), (46, 2, 18, 1.2)]
-    return ''.join(f'<svg class="sp" style="left:{x}%;top:{y}%;width:{w}px;animation-delay:{d}s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{star}</svg>' for x, y, w, d in spots)
-
-
 def build():
     P = {}
 
@@ -166,22 +152,17 @@ def build():
         P[fname] = assemble(S, title, desc, fname, NAV, SVC_LINKS, BLURB, body, schema or [business_schema(S, 'AutomotiveBusiness')], cur)
 
     # ---- home
-    home = f'''<section class="dhero" aria-labelledby="hero-h">
-<div class="rings" aria-hidden="true"></div>
+    home = f'''<section class="dh2" aria-labelledby="hero-h">
+{bg('hero', True)}
 <div class="wrap">
 <div class="dh-copy">
-<span class="pill">Professional auto care</span>
+<img class="dh-logo" src="{UP}{S['logo']}" alt="Detail Buddy Professional Auto Care logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" fetchpriority="high">
 <h1 id="hero-h">Your car, back to its best.</h1>
 <p class="sub">Interior, exterior and full detailing in {CITY}.</p>
 <div class="btnrow">
 <a class="btn btn-sun" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-white" href="contact.html#quote">Get a quote</a>
 </div>
-</div>
-<div class="dh-art">
-<div class="glow" aria-hidden="true"></div>
-{sparkles()}
-<img src="{UP}{S['logo']}" alt="Detail Buddy Professional Auto Care logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" fetchpriority="high">
 </div>
 </div>
 </section>
@@ -193,26 +174,29 @@ def build():
 </div></section>
 
 <section class="sec alt" aria-labelledby="pk-h"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">Packages</p><h2 id="pk-h">Pick the level of care you need</h2></div>
-<a class="btn btn-ghost" href="packages.html">See packages and add-ons</a></div>
+<div class="banner reveal">{bg('packages')}<div class="bn-copy"><p class="eyebrow">Packages</p><h2 id="pk-h">Pick the level of care you need</h2>
+<p class="lead">From a regular refresh to full polish and protection.</p>
+<a class="btn btn-sun" href="packages.html">See packages and add-ons</a></div></div>
 {tier_cards()}
 <p class="fine reveal" style="margin-top:18px">Pricing depends on vehicle size and condition. Call or text for a quote.</p>
 </div></section>
 
-<section class="sec" aria-labelledby="why-h"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">Why Detail Buddy</p><h2 id="why-h">Care you can see and feel</h2></div></div>
-{feat_grid(why)}
-</div></section>
+<section class="sec" aria-labelledby="why-h"><div class="wrap"><div class="split">
+<div class="reveal">{shot('about', 3, 'wheel')}</div>
+<div class="reveal"><p class="eyebrow">Why Detail Buddy</p><h2 id="why-h">Care you can see and feel</h2>
+<ul class="why-list">{''.join(f'<li><span class="ic">{svg(i, 26, 1.8)}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, t, d in why)}</ul></div>
+</div></div></section>
 
 <section class="sec dark" aria-labelledby="coast-h"><div class="wrap"><div class="split">
 <div class="reveal"><p class="eyebrow">Coastal car care</p><h2 id="coast-h">The beach is tough on paint</h2>
 <p class="lead">Salt air, strong sun, pollen and bird droppings all wear on a finish. A little regular care goes a long way.</p>
 <div class="btnrow" style="margin-top:24px"><a class="btn btn-sun" href="care-tips.html">Read our care tips</a></div></div>
-<ul class="checks reveal" style="margin-top:0">
+<div class="reveal">{shot('wheels', 2, 'drop', 'on-dark')}
+<ul class="checks" style="margin-top:22px">
 <li>{IC['sun']}<span>Sun and heat can fade and dry out paint and plastics.</span></li>
 <li>{IC['drop']}<span>Salty air speeds up dulling and corrosion on exposed metal.</span></li>
 <li>{IC['leaf']}<span>Pollen, sap and droppings can etch the finish if left on.</span></li>
-</ul>
+</ul></div>
 </div></div></section>
 
 <section class="sec alt" aria-labelledby="how-h"><div class="wrap">
@@ -248,7 +232,7 @@ def build():
     body_rows = ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td>{yes if v else no}</td>' for v in r[1:]) + '</tr>' for r in rows)
     page('services.html', 'Auto Detailing Services in Myrtle Beach, SC | Detail Buddy',
          'Exterior, interior, full detailing and paint protection in Myrtle Beach, SC. Compare what is included and get a quote from Detail Buddy.',
-f'''{phero('Auto detailing services in Myrtle Beach', 'Four ways to bring your vehicle back to life. Compare them below.', [('Home', 'index.html'), ('Services', 'services.html')])}
+f'''{phero('Auto detailing services in Myrtle Beach', 'Four ways to bring your vehicle back to life. Compare them below.', [('Home', 'index.html'), ('Services', 'services.html')], bg('full'))}
 <section class="sec"><div class="wrap">
 <div class="head reveal"><div><h2>Our services</h2></div></div>
 {service_cards()}
@@ -274,14 +258,14 @@ f'''{phero('Auto detailing services in Myrtle Beach', 'Four ways to bring your v
                       {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in s['faq']]}]
         page(f"{s['slug']}.html", f"{s['title']} in Myrtle Beach, SC | Detail Buddy",
              f"{s['title']} in Myrtle Beach, SC. {s['blurb']} Call {PHONE_DISPLAY} for a quote.",
-f'''{phero(f"{s['title']} in Myrtle Beach", s['blurb'], [('Home', 'index.html'), ('Services', 'services.html'), (s['short'], s['slug'] + '.html')])}
+f'''{phero(f"{s['title']} in Myrtle Beach", s['blurb'], [('Home', 'index.html'), ('Services', 'services.html'), (s['short'], s['slug'] + '.html')], bg(SVC_IMG[s['slug']]))}
 <section class="sec"><div class="wrap"><div class="split" style="align-items:start">
 <div class="reveal"><h2>What it is</h2><p class="lead">{s['intro']}</p>
 <h3 style="margin-top:28px">What is included</h3>
 <ul class="checks">{''.join(f'<li>{IC["check"]}<span>{p}</span></li>' for p in s['includes'])}</ul>
 <p class="fine" style="margin-top:16px">Inclusions are confirmed when we quote and depend on the vehicle and its condition.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a quote</a></div></div>
-<div class="reveal"><div class="card">{art(s, 88)}<div class="pad" style="padding:26px 28px 30px"><h3>Great for</h3>
+<div class="reveal"><div class="card">{shot(SVC_IMG[s['slug']], s['tone'], s['icon'], 'flat')}<div class="pad" style="padding:26px 28px 30px"><h3>Great for</h3>
 <ul class="checks">{''.join(f'<li>{IC["check"]}<span>{g}</span></li>' for g in s['good'])}</ul></div></div></div>
 </div></div></section>
 <section class="sec alt"><div class="wrap">
@@ -302,7 +286,7 @@ f'''{phero(f"{s['title']} in Myrtle Beach", s['blurb'], [('Home', 'index.html'),
     addons = ''.join(f'<li class="addon card reveal"><span class="ic">{_ADD_IC[ic]}</span><b>{n}</b></li>' for n, ic in ADDONS)
     page('packages.html', 'Auto Detailing Packages & Add-Ons | Detail Buddy Myrtle Beach',
          'Compare Detail Buddy detailing packages in Myrtle Beach, SC: Refresh, Full Detail and Protect & Shine, plus add-ons like pet hair removal.',
-f'''{phero('Packages and add-ons', 'Choose the level of care that fits your vehicle and your schedule.', [('Home', 'index.html'), ('Packages', 'packages.html')])}
+f'''{phero('Packages and add-ons', 'Choose the level of care that fits your vehicle and your schedule.', [('Home', 'index.html'), ('Packages', 'packages.html')], bg('packages'))}
 <section class="sec"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">Packages</p><h2>Three ways to get it done</h2></div></div>
 {tier_cards()}
@@ -330,7 +314,7 @@ f'''{phero('Packages and add-ons', 'Choose the level of care that fits your vehi
             ('car', 'Rinse after the beach', 'Salt and sand are rough on paint and metal. A fresh-water rinse, including the underside, helps after beach trips.')]
     page('care-tips.html', 'Car Care Tips for Myrtle Beach Drivers | Detail Buddy',
          'Simple car care tips for coastal drivers: how to wash safely, protect paint from sun and salt, and when to book a professional detail.',
-f'''{phero('Car care tips for coastal drivers', 'Simple habits that keep your car looking better between details.', [('Home', 'index.html'), ('Care tips', 'care-tips.html')])}
+f'''{phero('Car care tips for coastal drivers', 'Simple habits that keep your car looking better between details.', [('Home', 'index.html'), ('Care tips', 'care-tips.html')], bg('care'))}
 <section class="sec"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">Between details</p><h2>Keep the shine going</h2></div></div>
 {feat_grid(tips, 'g3')}
@@ -356,7 +340,7 @@ f'''{phero('Frequently asked questions', 'Quick answers before you book.', [('Ho
     # ---- about
     page('about.html', 'About Detail Buddy | Auto Detailing in Myrtle Beach, SC',
          'Meet Detail Buddy, a professional auto detailing business serving Myrtle Beach, SC. Learn how we work.',
-f'''{phero('About Detail Buddy', f'Professional auto care in {CITY}.', [('Home', 'index.html'), ('About', 'about.html')])}
+f'''{phero('About Detail Buddy', f'Professional auto care in {CITY}.', [('Home', 'index.html'), ('About', 'about.html')], bg('about'))}
 <section class="sec"><div class="wrap"><div class="split">
 <div class="reveal"><p class="eyebrow">About us</p><h2>Your car's friendly detailer</h2>
 <p class="lead">Detail Buddy is a professional auto detailing business serving {CITY}. We clean, restore and protect vehicles inside and out, so you get to enjoy a car that looks and feels great.</p>
@@ -375,7 +359,7 @@ f'''{phero('About Detail Buddy', f'Professional auto care in {CITY}.', [('Home',
     mail_line = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ''
     page('contact.html', 'Contact & Get a Quote | Detail Buddy Auto Detailing Myrtle Beach',
          f'Get an auto detailing quote in Myrtle Beach, SC. Call or text {PHONE_DISPLAY} or send the quote form.',
-f'''{phero('Get your quote', 'Call, text or send the form. We will get back to you.', [('Home', 'index.html'), ('Contact', 'contact.html')])}
+f'''{phero('Get your quote', 'Call, text or send the form. We will get back to you.', [('Home', 'index.html'), ('Contact', 'contact.html')], bg('hero'))}
 <section class="sec" id="quote"><div class="wrap"><div class="split" style="align-items:start">
 <div class="reveal"><h2>Let's talk</h2>
 <div class="btnrow" style="margin-top:22px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="sms:{PHONE_TEL}">{IC['sms']}Text us</a></div>
