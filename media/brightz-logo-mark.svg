@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brightz logo mark">
-  <rect width="64" height="64" rx="16" fill="#1565D8"/>
-  <path d="M30 11C30 11 15 28 15 39a15 15 0 0 0 30 0C45 28 30 11 30 11Z" fill="#FFFFFF"/>
-  <path d="M23.5 40.5a6.5 6.5 0 0 0 5.5 6.2" fill="none" stroke="#7CC4FF" stroke-width="3" stroke-linecap="round"/>
-  <path d="M48 9l2.3 6.2L56.5 17.5 50.3 19.8 48 26l-2.3-6.2-6.2-2.3 6.2-2.3Z" fill="#BFE0FF"/>
-</svg>
