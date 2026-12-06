@@ -203,7 +203,7 @@ def footer(S, nav, services, blurb, quote_href='contact.html#quote'):
 <li><a href="{up or './'}">Brightz &amp; Detail Buddy home</a></li>
 </ul></div>
 </div>
-<div class="bottom"><span>&copy; {S['full']}.{sample}</span></div>
+<div class="bottom"><span>&copy; {S['full']}.{sample}</span>{('<span class="credits">' + S['credits'] + '</span>') if S.get('credits') else ''}</div>
 </div>
 </footer>
 <div class="sticky" role="region" aria-label="Quick contact">

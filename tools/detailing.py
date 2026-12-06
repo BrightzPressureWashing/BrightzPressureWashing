@@ -93,8 +93,41 @@ def trust_strip():
     return '<div class="trust"><div class="wrap"><ul>' + ''.join(f'<li>{IC["check"]}<span>{i}</span></li>' for i in items) + '</ul></div></div>\n'
 
 
+# Free stock photos from Unsplash (https://unsplash.com/license). Linked from Unsplash's image servers,
+# so no files live in the repo. The branded graphic stays underneath as a fallback if a photo fails to load.
+# Replace with the owner's own photos when available: set 'src' to a path like 'media/exterior.webp'.
+PHOTOS = {
+ 'exterior-detailing': dict(photo='photo-1694678505383-676d78ea3b96', name='Nik', user='helloimnik',
+                            alt='Hand washing a car with a sponge'),
+ 'interior-detailing': dict(photo='photo-1771491237218-cbd4a707497e', name='Luay Barani', user='luaybarani',
+                            alt='Detailer cleaning the dashboard of a classic car'),
+ 'full-detailing': dict(photo='photo-1607860108855-64acf2078ed9', name='Brad Starkey', user='bradstarkey',
+                        alt='Water being splashed over a black coupe during a wash'),
+ 'paint-protection': dict(photo='photo-1652987086612-d948b775d358', name='David Glessner', user='davidglessnerworks',
+                          alt='Technician working on a car finish in a garage'),
+}
+
+
+def _u(photo, w, h):
+    return f'https://images.unsplash.com/{photo}?ixlib=rb-4.1.0&q=75&fm=jpg&w={w}&h={h}&fit=crop&crop=entropy&auto=format'
+
+
 def art(s, size=64):
-    return f'<div class="svc-art tone{s["tone"]}" aria-hidden="true"><span class="orb"></span><span class="ic">{svg(s["icon"], size, 1.6)}</span></div>'
+    ph = PHOTOS.get(s['slug'])
+    base = f'<span class="orb"></span><span class="ic">{svg(s["icon"], size, 1.6)}</span>'
+    if not ph:
+        return f'<div class="svc-art tone{s["tone"]}" aria-hidden="true">{base}</div>'
+    img = (f'<img class="ph-img" src="{_u(ph["photo"], 900, 675)}" srcset="{_u(ph["photo"], 600, 450)} 600w, {_u(ph["photo"], 1200, 900)} 1200w" '
+           f'sizes="(max-width:760px) 100vw, 33vw" width="900" height="675" alt="{esc(ph["alt"])}" loading="lazy" decoding="async">')
+    return f'<div class="svc-art tone{s["tone"]}"><div class="fallback" aria-hidden="true">{base}</div>{img}</div>'
+
+
+def credits_html():
+    links = ', '.join(f'<a href="https://unsplash.com/@{p["user"]}?utm_source=detail_buddy&amp;utm_medium=referral">{p["name"]}</a>' for p in PHOTOS.values())
+    return f'Photos by {links} on <a href="https://unsplash.com/?utm_source=detail_buddy&amp;utm_medium=referral">Unsplash</a>.'
+
+
+S['credits'] = credits_html()
 
 
 def service_cards(cls='g4', items=None):
