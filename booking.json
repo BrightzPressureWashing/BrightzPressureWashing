@@ -1,0 +1,5 @@
+{
+  "_help": "Paste each business's Cal.com booking link between the quotes (e.g. https://cal.com/yourname/full-detail). Leave empty to keep the current Get a quote buttons. Then run: python3 tools/build.py",
+  "pw": "",
+  "db": ""
+}

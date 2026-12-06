@@ -7,7 +7,7 @@
 Every page-building helper takes a site dict `S` (see SITES) so one set of header, footer,
 form and head markup serves all three sections.
 """
-import html, json, re
+import html, json, os, re
 
 # ---------------------------------------------------------------- CONFIG
 # Edit these, then run:  python3 tools/build.py
@@ -294,7 +294,29 @@ def chips(areas, style=''):
     return ''.join(f'<span class="chip"{style}>{IC["pin"]}{a}</span>' for a in areas)
 
 
+def booking_url(S):
+    """Online-booking link for this business from booking.json ('' = keep quote buttons)."""
+    import json
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'booking.json')) as fh:
+            u = (json.load(fh).get(S.get('key', '')) or '').strip()
+    except (OSError, ValueError):
+        return ''
+    return u if u.startswith('https://') else ''
+
+
+def apply_booking(html, S):
+    """Point the 'Get a quote' buttons at the booking link when one is set."""
+    url = booking_url(S)
+    if not url:
+        return html
+    import re
+    pat = re.compile(r'<a([^>]*?)href="(?:contact\.html)?#quote"([^>]*)>(\s*(?:<svg.*?</svg>)?\s*)Get a quote</a>', re.S)
+    return pat.sub(lambda m: f'<a{m.group(1)}href="{url}" target="_blank" rel="noopener"{m.group(2)}>{m.group(3)}Book online</a>', html)
+
+
 def assemble(S, title, desc, page, nav, services, blurb, body, schema=None, cur=None, noindex=False):
-    return (head(S, title, desc, page, schema or [business_schema(S)], noindex=noindex)
+    html = (head(S, title, desc, page, schema or [business_schema(S)], noindex=noindex)
             + header(S, nav, cur or page) + '<main id="main">\n' + body + '</main>\n'
             + footer(S, nav, services, blurb))
+    return apply_booking(html, S)

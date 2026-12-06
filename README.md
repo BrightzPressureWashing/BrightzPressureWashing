@@ -40,3 +40,6 @@ Preview locally: `python3 tools/build.py && python3 -m http.server 8000`, then o
 - Logos are in `media/` (`brightz-logo.webp`, `detail-buddy-logo.webp`, plus icon, favicon, touch-icon and social-share images made from them).
 - Fonts are self-hosted (Plus Jakarta Sans, OFL). The Brightz hero video is muted, looped, and paused for reduced-motion users.
 - `_headers` and `_redirects` are written by the build script.
+
+## Online booking (optional)
+Paste each business's booking link (for example a Cal.com link) into `booking.json`, then run `python3 tools/build.py`. The "Get a quote" buttons on that business's pages become "Book online" and open the link in a new tab. Leave a value empty to keep the quote buttons. The contact-page quote form stays as a fallback.
