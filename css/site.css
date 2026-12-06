@@ -400,13 +400,13 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 .wash-line{position:absolute;top:0;bottom:0;left:0;width:120px;margin-left:-60px;z-index:-1;pointer-events:none;opacity:0;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 50%,transparent);animation:wash-sweep 10s cubic-bezier(.45,.05,.35,1) infinite}
 @keyframes dirty-wipe{
-  0%,12%{clip-path:inset(0 0 0 0);opacity:1}
+  0%,3%{clip-path:inset(0 0 0 0);opacity:1}
   45%,85%{clip-path:inset(0 0 0 100%);opacity:1}
   85.1%{clip-path:inset(0 0 0 0);opacity:0}
   100%{clip-path:inset(0 0 0 0);opacity:1}}
 @keyframes wash-sweep{
-  0%,11%{left:0;opacity:0}
-  13%{left:0;opacity:1}
+  0%,2%{left:0;opacity:0}
+  4%{left:0;opacity:1}
   45%{left:100%;opacity:1}
   47%,100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.bg-dirty,.wash-line{animation:none;display:none}}
