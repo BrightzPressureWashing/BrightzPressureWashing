@@ -24,6 +24,13 @@ AREAS = ['Myrtle Beach', 'Surfside Beach', 'Garden City', 'Murrells Inlet', 'Soc
 BUILD = {'launch': False, 'url': ''}   # filled in by build.py
 
 
+def asset_v(rel):
+    """Content hash for css/js so phones and CDNs never serve a stale file."""
+    import hashlib, pathlib
+    f = pathlib.Path(__file__).resolve().parent.parent / rel
+    return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
+
+
 def esc(t):
     return html.escape(t)
 
@@ -116,7 +123,7 @@ def head(S, title, desc, page, schema=None, noindex=False, extra_css=''):
 <link rel="apple-touch-icon" href="{up}{S['touch']}?v=3">
 <link rel="preload" href="{up}fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}css/site.css?v=3">
+<link rel="stylesheet" href="{up}css/site.css?v={asset_v("css/site.css")}">
 {sch}<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="{S['theme']}">
@@ -210,7 +217,7 @@ def footer(S, nav, services, blurb, quote_href='contact.html#quote'):
 <a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call Now</a>
 <a class="btn btn-white" href="{quote_href}">Get a quote</a>
 </div>
-<script src="{up}js/site.js?v=3" defer></script>
+<script src="{up}js/site.js?v={asset_v("js/site.js")}" defer></script>
 </body>
 </html>
 '''

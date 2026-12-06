@@ -26,11 +26,12 @@ def duo_header():
 '''
 
 
-def duo_footer(sticky_href='#quote'):
+def duo_footer(sticky_href='#quote', sticky=True):
     pw = ''.join(f'<li><a href="pressure-washing/{h}">{t}</a></li>' for t, h in pressure.SVC_LINKS)
     db = ''.join(f'<li><a href="detailing/{h}">{t}</a></li>' for t, h in detailing.SVC_LINKS)
     mail = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ''
     sample = ' Design sample.' if DESIGN_SAMPLE else ''
+    stick = (f'<div class="sticky" role="region" aria-label="Quick contact">\n<a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC["phone"]}Call Now</a>\n<a class="btn btn-white" href="{sticky_href}">Get a quote</a>\n</div>') if sticky else ''
     return f'''<footer class="ftr">
 <div class="wrap">
 <div class="cols">
@@ -50,52 +51,33 @@ def duo_footer(sticky_href='#quote'):
 <div class="bottom"><span>&copy; Brightz &amp; Detail Buddy.{sample}</span></div>
 </div>
 </footer>
-<div class="sticky" role="region" aria-label="Quick contact">
-<a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call Now</a>
-<a class="btn btn-white" href="{sticky_href}">Get a quote</a>
-</div>
-<script src="js/site.js?v=3" defer></script>
+{stick}
+<script src="js/site.js?v={asset_v("js/site.js")}" defer></script>
 </body>
 </html>
 '''
 
 
-def panel(kind):
+def choice(kind):
     if kind == 'pw':
-        site, cls = PW, 'pw'
-        tag = 'Make it bright again.'
-        blurb = 'Pressure washing for your home: driveways, patios, siding, fences and decks.'
-        links = [(s['short'], f'pressure-washing/{s["slug"]}.html') for s in pressure.SERVICES]
-        cta_label, folder, quote = 'Visit Brightz', 'pressure-washing/', 'pressure-washing/contact.html#quote'
-        name = 'Brightz Pressure Washing'
-        btn = 'btn-sun'
+        site, cls, folder = PW, 'pw', 'pressure-washing/'
+        kick, name, sub, go = 'For my home', 'Pressure Washing', 'Driveways, patios, siding, fences and decks', 'Go to Brightz'
     else:
-        site, cls = DB, 'db'
-        tag = 'Professional auto care.'
-        blurb = 'Auto detailing for your car, truck or SUV: interior, exterior and full detailing.'
-        links = [(s['short'], f'detailing/{s["slug"]}.html') for s in detailing.SERVICES]
-        cta_label, folder, quote = 'Visit Detail Buddy', 'detailing/', 'detailing/contact.html#quote'
-        name = 'Detail Buddy Auto Care'
-        btn = 'btn-sun'
+        site, cls, folder = DB, 'db', 'detailing/'
+        kick, name, sub, go = 'For my car', 'Auto Detailing', 'Interior, exterior and full detailing', 'Go to Detail Buddy'
     lw, lh = site['logo_wh']
-    label = 'For your home' if cls == 'pw' else 'For your car'
-    short = 'Pressure Washing' if cls == 'pw' else 'Auto Detailing'
-    chips_ = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
-    return f'''<article class="panel {cls} reveal" aria-labelledby="p-{cls}">
-<div class="deco" aria-hidden="true"><span class="c1"></span><span class="c2"></span></div>
-<div class="plogo" aria-hidden="true"><img src="{site['logo']}" alt="" width="{lw}" height="{lh}"{' fetchpriority="high"' if cls == 'pw' else ''}></div>
-<div class="pbody">
-<p class="plabel">{label}</p>
-<h2 id="p-{cls}"><a class="pmain" href="{folder}"><span class="full">{name}</span><span class="short">{short}</span></a></h2>
-<p class="ptag">{tag}</p>
-<p class="blurb">{blurb}</p>
-<ul class="pchips">{chips_}</ul>
-</div>
-<div class="pactions">
-<a class="btn {btn} big" href="{folder}">{cta_label} {IC['arrow']}</a>
-<a class="btn btn-ghost on-dark big" href="{quote}">Get a quote</a>
-</div>
-</article>'''
+    return f'''<a class="choice {cls}" href="{folder}">
+<span class="c-kicker">{kick}</span>
+<span class="c-logo"><img src="{site['logo']}" alt="{site['full']} logo" width="{lw}" height="{lh}"{' fetchpriority="high"' if cls == 'pw' else ''}></span>
+<span class="c-name">{name}</span>
+<span class="c-sub">{sub}</span>
+<span class="c-go">{go} {IC['arrow']}</span>
+</a>'''
+
+
+def pick_top():
+    return f'''<div class="pk-top"><div class="wrap"><span>Serving {CITY}</span><a href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{IC['phone']}{PHONE_DISPLAY}</a></div></div>
+'''
 
 
 def build():
@@ -108,16 +90,19 @@ def build():
     opts = (f'<optgroup label="Pressure washing (Brightz)">{pw_opts}</optgroup>'
             f'<optgroup label="Auto detailing (Detail Buddy)">{db_opts}</optgroup><option>Both</option><option>Not sure yet</option>')
     form = quote_form('Brightz / Detail Buddy', opts, vehicle='both', service_label='What do you need?')
-    body = f'''<section class="hhero" aria-labelledby="home-h">
+    body = f'''<section class="pick" aria-labelledby="home-h">
 <div class="wrap">
+<div class="pick-head">
 <p class="eyebrow">{CITY}</p>
-<h1 id="home-h">Clean home. Clean car.</h1>
-<p class="lead">Pressure washing for your home, detailing for your car. Tap the one you need.</p>
+<h1 id="home-h">What can we clean for you?</h1>
+<p class="lead">Pick one to see what we offer.</p>
 </div>
-<div class="panels">
-{panel('pw')}
-<div class="pdivider" role="separator" aria-hidden="true"><span>or</span></div>
-{panel('db')}
+<div class="pick-grid">
+{choice('pw')}
+<div class="pick-or" aria-hidden="true"><span>or</span></div>
+{choice('db')}
+</div>
+<p class="pick-help">Not sure which? <a href="tel:{PHONE_TEL}">Call</a> or <a href="sms:{PHONE_TEL}">text</a> {PHONE_DISPLAY}</p>
 </div>
 </section>
 
@@ -143,7 +128,7 @@ def build():
     P['index.html'] = (head(S, 'Brightz & Detail Buddy | Pressure Washing & Auto Detailing in Myrtle Beach, SC',
                             f'Pressure washing with Brightz and auto detailing with Detail Buddy in Myrtle Beach, SC. Call or text {PHONE_DISPLAY} for a quote.',
                             'index.html', schema)
-                       + duo_header() + '<main id="main">\n' + body + '</main>\n' + duo_footer())
+                       + pick_top() + '<main id="main">\n' + body + '</main>\n' + duo_footer(sticky=False))
 
     # 404 for the whole domain (base href makes it work from any depth)
     nf = head(S, 'Page not found | Brightz & Detail Buddy', 'Page not found.', '404.html', None, noindex=True)
