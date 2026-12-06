@@ -98,7 +98,7 @@ FAQ = [
 # ---------------------------------------------------------------- SHARED PARTS
 NAV = [('Services','services.html'),('Gallery','gallery.html'),('Service area','service-area.html'),('About','about.html'),('FAQ','faq.html'),('Contact','contact.html')]
 
-def head(title, desc, page, schema=None, og_img='media/og-image.jpg'):
+def head(title, desc, page, schema=None, og_img='media/og-image-v2.jpg'):
     robots = '' if LAUNCH else '<meta name="robots" content="noindex">\n'
     canon = f'<link rel="canonical" href="{SITE_URL}/{page if page!="index.html" else ""}">\n' if LAUNCH else ''
     ogurl = f'{SITE_URL}/' if LAUNCH else ''
@@ -121,9 +121,9 @@ def head(title, desc, page, schema=None, og_img='media/og-image.jpg'):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{ogimg}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -136,7 +136,7 @@ def head(title, desc, page, schema=None, og_img='media/og-image.jpg'):
 def business_schema():
     d = {'@context':'https://schema.org','@type':'LocalBusiness','name':NAME,'telephone':PHONE_TEL,
          'areaServed':{'@type':'City','name':'Myrtle Beach, SC'},
-         'image':(SITE_URL+'/media/og-image.jpg') if LAUNCH else 'media/og-image.jpg'}
+         'image':(SITE_URL+'/media/og-image-v2.jpg') if LAUNCH else 'media/og-image-v2.jpg'}
     if SITE_URL: d['url'] = SITE_URL + '/'
     if EMAIL: d['email'] = EMAIL
     return d
@@ -146,7 +146,7 @@ def header(cur):
     links = ''.join(f'<a href="{h}"{cp if h==cur else ""}>{t}</a>' for t,h in NAV)
     return f'''<header class="hdr">
 <div class="wrap">
-<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="170" height="58"></a>
+<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo-v2.png" alt="{NAME}" width="170" height="58"></a>
 <nav id="site-nav" class="nav" aria-label="Main">{links}</nav>
 <div class="hdr-right">
 <a class="btn btn-primary" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{IC['phone']}<span class="num">{PHONE_DISPLAY}</span></a>
@@ -164,7 +164,7 @@ def footer():
 <div class="wrap">
 <div class="cols">
 <div>
-<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="188" height="64"></a>
+<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo-v2.png" alt="{NAME}" width="188" height="64"></a>
 <p>Pressure washing in {CITY}.</p>
 </div>
 <div><h3>Services</h3><ul>{svc}</ul></div>
@@ -414,7 +414,7 @@ f'''{phero('About Brightz', f'A pressure washing business serving {CITY}.', [('H
 <p class="lead">Brightz is a pressure washing business serving {CITY} and nearby areas. We clean driveways, patios, pool decks, siding, fences and decks, so your home looks bright again.</p>
 <p class="lead">Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
-<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full.png" alt="{NAME} logo" width="2149" height="732" loading="lazy" style="max-width:420px;margin:0 auto"></div>
+<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full-v2.png" alt="{NAME} logo" width="2149" height="732" loading="lazy" style="max-width:420px;margin:0 auto"></div>
 </div></div></section>
 <section class="sec alt"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">What we care about</p><h2>How we work</h2></div></div>
@@ -473,7 +473,7 @@ with open(os.path.join(ROOT, '_headers'), 'w') as fh:
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /media/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /css/*
