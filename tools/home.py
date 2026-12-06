@@ -78,19 +78,22 @@ def panel(kind):
         name = 'Detail Buddy Auto Care'
         btn = 'btn-sun'
     lw, lh = site['logo_wh']
+    label = 'For your home' if cls == 'pw' else 'For your car'
+    short = 'Pressure Washing' if cls == 'pw' else 'Auto Detailing'
     chips_ = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
     return f'''<article class="panel {cls} reveal" aria-labelledby="p-{cls}">
 <div class="deco" aria-hidden="true"><span class="c1"></span><span class="c2"></span></div>
-<a class="plogo" href="{folder}" tabindex="-1" aria-hidden="true"><img src="{site['logo']}" alt="" width="{lw}" height="{lh}"{' fetchpriority="high"' if cls == 'pw' else ''}></a>
+<div class="plogo" aria-hidden="true"><img src="{site['logo']}" alt="" width="{lw}" height="{lh}"{' fetchpriority="high"' if cls == 'pw' else ''}></div>
 <div class="pbody">
-<h2 id="p-{cls}">{name}</h2>
+<p class="plabel">{label}</p>
+<h2 id="p-{cls}"><a class="pmain" href="{folder}"><span class="full">{name}</span><span class="short">{short}</span></a></h2>
 <p class="ptag">{tag}</p>
 <p class="blurb">{blurb}</p>
 <ul class="pchips">{chips_}</ul>
-<div class="btnrow">
-<a class="btn {btn} big" href="{folder}">{cta_label} {IC['arrow']}</a>
-<a class="btn btn-ghost on-dark" href="{quote}">Get a quote</a>
 </div>
+<div class="pactions">
+<a class="btn {btn} big" href="{folder}">{cta_label} {IC['arrow']}</a>
+<a class="btn btn-ghost on-dark big" href="{quote}">Get a quote</a>
 </div>
 </article>'''
 
@@ -109,7 +112,7 @@ def build():
 <div class="wrap">
 <p class="eyebrow">{CITY}</p>
 <h1 id="home-h">Clean home. Clean car.</h1>
-<p class="lead">Pressure washing for your house, detailing for your vehicle. Pick the service you need.</p>
+<p class="lead">Pressure washing for your home, detailing for your car. Tap the one you need.</p>
 </div>
 <div class="panels">
 {panel('pw')}
