@@ -155,6 +155,8 @@ def build():
     # ---- home
     home = f'''<section class="dh2" aria-labelledby="hero-h">
 {bg('hero', True)}
+<img class="bg bg-dirty" src="{img_src('hero-dirty')}" alt="" decoding="async" onerror="this.remove()">
+<span class="wash-line" aria-hidden="true"></span>
 <div class="wrap">
 <div class="dh-copy">
 <img class="dh-logo" src="{UP}{S['logo']}" alt="Detail Buddy Professional Auto Care logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" fetchpriority="high">

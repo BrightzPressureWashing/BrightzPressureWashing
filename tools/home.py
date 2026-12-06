@@ -61,7 +61,7 @@ def duo_footer(sticky_href='#quote', sticky=True):
 def choice(kind):
     if kind == 'pw':
         site, cls, folder = PW, 'pw', 'pressure-washing/'
-        kick, name, sub, go = 'For my home', 'Pressure Washing', 'Driveways, patios, siding, fences and decks', 'Go to Brightz'
+        kick, name, sub, go = 'For my home or business', 'Pressure Washing', 'Driveways, patios, siding, fences and decks', 'Go to Brightz'
     else:
         site, cls, folder = DB, 'db', 'detailing/'
         kick, name, sub, go = 'For my car', 'Auto Detailing', 'Interior, exterior and full detailing', 'Go to Detail Buddy'

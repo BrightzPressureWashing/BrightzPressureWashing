@@ -108,8 +108,9 @@ h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .dh-copy .sub{font-size:clamp(18px,2.3vw,23px);margin:18px 0 30px;max-width:30ch;color:#E3ECF8}
 @media (max-width:860px){
   .dh2{min-height:0;align-items:flex-end}
-  .dh2::before{background:linear-gradient(180deg,rgba(6,16,40,.45) 0%,rgba(6,16,40,.88) 58%,rgba(6,16,40,.96) 100%)}
-  .dh2 .wrap{padding-top:200px;padding-bottom:44px}
+  .dh2::before{background:linear-gradient(180deg,rgba(6,16,40,.08) 0%,rgba(6,16,40,.12) 30%,rgba(6,16,40,.9) 60%,rgba(6,16,40,.96) 100%)}
+  .dh2 .bg{object-position:88% 20%;height:64%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .dh2 .wrap{padding-top:250px;padding-bottom:44px}
   .dh-logo{height:104px;margin-bottom:16px}
 }
 
@@ -346,7 +347,7 @@ details.faq .a{padding:0 24px 22px;color:var(--muted);max-width:68ch}
   .pick-grid{grid-template-columns:1fr;gap:38px}
   .choice{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"logo kick" "logo name" "logo sub" "go go";column-gap:14px;align-items:center;justify-items:start;text-align:left;padding:16px;border-radius:26px}
   .choice::before{width:300px;height:300px;left:-60px;top:-60px;transform:none}
-  .c-kicker{grid-area:kick;font-size:12px;padding:4px 11px}
+  .c-kicker{grid-area:kick;font-size:12px;padding:4px 11px;letter-spacing:.07em;border-radius:14px;line-height:1.25}
   .c-logo{grid-area:logo;width:104px;height:104px;margin:0}
   .c-logo img{max-width:100%}
   .c-name{grid-area:name;font-size:24px;margin-top:6px}
@@ -394,3 +395,18 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 @media (max-width:360px){.brand.bz .bz-house{height:34px!important}.brand.bz .bz-word{height:21px!important;width:auto!important}}
 @media (max-width:360px){.hdr .wrap{padding-left:14px;padding-right:14px}.brand.bz .bz-word{height:19px!important;width:auto!important}.brand.bz{gap:6px}}
 @media (max-width:360px){.pk-top{font-size:13px}.pk-top a{white-space:nowrap}.pk-top .wrap{padding-left:14px;padding-right:14px;gap:8px}}
+/* detailing hero: dirty car gets washed clean, then the loop restarts */
+.bg-dirty{animation:dirty-wipe 10s cubic-bezier(.45,.05,.35,1) infinite}
+.wash-line{position:absolute;top:0;bottom:0;left:0;width:120px;margin-left:-60px;z-index:-1;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 50%,transparent);animation:wash-sweep 10s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes dirty-wipe{
+  0%,12%{clip-path:inset(0 0 0 0);opacity:1}
+  45%,85%{clip-path:inset(0 0 0 100%);opacity:1}
+  85.1%{clip-path:inset(0 0 0 0);opacity:0}
+  100%{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes wash-sweep{
+  0%,11%{left:0;opacity:0}
+  13%{left:0;opacity:1}
+  45%{left:100%;opacity:1}
+  47%,100%{left:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bg-dirty,.wash-line{animation:none;display:none}}
