@@ -116,6 +116,7 @@ def build():
 </div>
 <div class="panels">
 {panel('pw')}
+<div class="pdivider" role="separator" aria-hidden="true"><span>or</span></div>
 {panel('db')}
 </div>
 </section>
