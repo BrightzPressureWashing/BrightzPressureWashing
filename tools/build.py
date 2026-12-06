@@ -146,7 +146,7 @@ def header(cur):
     links = ''.join(f'<a href="{h}"{cp if h==cur else ""}>{t}</a>' for t,h in NAV)
     return f'''<header class="hdr">
 <div class="wrap">
-<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="145" height="58"></a>
+<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="170" height="58"></a>
 <nav id="site-nav" class="nav" aria-label="Main">{links}</nav>
 <div class="hdr-right">
 <a class="btn btn-primary" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{IC['phone']}<span class="num">{PHONE_DISPLAY}</span></a>
@@ -164,7 +164,7 @@ def footer():
 <div class="wrap">
 <div class="cols">
 <div>
-<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="160" height="64"></a>
+<a class="logo" href="index.html" aria-label="{NAME} home"><img src="media/brightz-logo.png" alt="{NAME}" width="188" height="64"></a>
 <p>Pressure washing in {CITY}.</p>
 </div>
 <div><h3>Services</h3><ul>{svc}</ul></div>
@@ -414,7 +414,7 @@ f'''{phero('About Brightz', f'A pressure washing business serving {CITY}.', [('H
 <p class="lead">Brightz is a pressure washing business serving {CITY} and nearby areas. We clean driveways, patios, pool decks, siding, fences and decks, so your home looks bright again.</p>
 <p class="lead">Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
-<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full.png" alt="{NAME} logo" width="1087" height="437" loading="lazy" style="max-width:420px;margin:0 auto"></div>
+<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full.png" alt="{NAME} logo" width="2149" height="732" loading="lazy" style="max-width:420px;margin:0 auto"></div>
 </div></div></section>
 <section class="sec alt"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">What we care about</p><h2>How we work</h2></div></div>
