@@ -79,7 +79,7 @@ SITES = {
               og='media/og-home.jpg', ico='favicon.ico'),
  'pw': dict(key='pw', folder='pressure-washing', up='../', theme='theme-pw', name='Brightz', full='Brightz Pressure Washing',
             sub='Pressure Washing', color='#06214F', fav='media/favicon-brightz-32.png', touch='media/apple-touch-brightz.png',
-            og='media/og-brightz.jpg', ico='favicon.ico', icon='media/brightz-icon.webp', icon_wh=(368, 240), icon_h=44,
+            og='media/og-brightz.jpg', ico='favicon.ico', icon='media/brightz-house.webp', icon_wh=(640, 456), icon_h=46,
             logo='media/brightz-logo.webp', logo_wh=(640, 557)),
  'db': dict(key='db', folder='detailing', up='../', theme='theme-db', name='Detail Buddy', full='Detail Buddy Auto Care',
             sub='Auto Care', color='#0A1B40', fav='media/favicon-detail-32.png', touch='media/apple-touch-detail.png',
@@ -157,6 +157,10 @@ def bizbar(S):
 
 def brand(S, cls='brand'):
     w, h = S['icon_wh']
+    if S['key'] == 'pw':   # house mascot + BRIGHTZ lettering
+        return (f'<a class="{cls} bz" href="index.html" aria-label="{S["full"]} home">'
+                f'<img class="bz-house" src="{S["up"]}{S["icon"]}" alt="" width="{w}" height="{h}">'
+                f'<span class="bt"><img class="bz-word" src="{S["up"]}media/brightz-text.webp" alt="Brightz" width="900" height="282"><small>{S["sub"]}</small></span></a>')
     return (f'<a class="{cls}" href="index.html" aria-label="{S["full"]} home">'
             f'<img src="{S["up"]}{S["icon"]}" alt="" width="{w}" height="{h}" style="height:{S["icon_h"]}px;width:auto">'
             f'<span class="bt"><b>{S["name"]}</b><small>{S["sub"]}</small></span></a>')
@@ -183,7 +187,7 @@ def other_biz_card(S):
     if S['key'] == 'pw':
         return (f'<a class="xlink" href="{up}detailing/"><img src="{up}media/detail-buddy-icon.webp" alt="" width="234" height="240">'
                 f'<span><b>Need your car cleaned too?</b>Visit Detail Buddy Auto Care {IC["arrow"]}</span></a>')
-    return (f'<a class="xlink" href="{up}pressure-washing/"><img src="{up}media/brightz-icon.webp" alt="" width="368" height="240">'
+    return (f'<a class="xlink" href="{up}pressure-washing/"><img src="{up}media/brightz-house.webp" alt="" width="640" height="456">'
             f'<span><b>Need your home or driveway cleaned?</b>Visit Brightz Pressure Washing {IC["arrow"]}</span></a>')
 
 

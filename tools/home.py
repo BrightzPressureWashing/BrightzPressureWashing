@@ -36,7 +36,7 @@ def duo_footer(sticky_href='#quote', sticky=True):
 <div class="wrap">
 <div class="cols">
 <div>
-<div class="duo on-dark"><a class="brand on-dark" href="pressure-washing/" aria-label="Brightz Pressure Washing"><img src="media/brightz-icon.webp" alt="" width="368" height="240" style="height:44px;width:auto"><span class="bt"><b>Brightz</b><small>Pressure Washing</small></span></a></div>
+<div class="duo on-dark"><a class="brand on-dark" href="pressure-washing/" aria-label="Brightz Pressure Washing"><img src="media/brightz-house.webp" alt="" width="640" height="456" style="height:46px;width:auto"><span class="bt"><b>Brightz</b><small>Pressure Washing</small></span></a></div>
 <div class="duo on-dark" style="margin-top:14px"><a class="brand on-dark" href="detailing/" aria-label="Detail Buddy Auto Care"><img src="media/detail-buddy-icon.webp" alt="" width="234" height="240" style="height:50px;width:auto"><span class="bt"><b>Detail Buddy</b><small>Auto Care</small></span></a></div>
 </div>
 <div><h3><a href="pressure-washing/">Pressure washing</a></h3><ul>{pw}</ul></div>
@@ -77,6 +77,11 @@ def choice(kind):
 
 def pick_top():
     return f'''<div class="pk-top"><div class="wrap"><span>Serving {CITY}</span><a href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{IC['phone']}{PHONE_DISPLAY}</a></div></div>
+<header class="pk-head"><nav class="pk-brands" aria-label="Our two businesses">
+<a class="pk-brand pw" href="pressure-washing/" aria-label="Brightz Pressure Washing"><img class="pk-house" src="media/brightz-house.webp" alt="" width="640" height="456"><img class="pk-word" src="media/brightz-text.webp" alt="Brightz" width="900" height="282"></a>
+<span class="pk-sep" aria-hidden="true"></span>
+<a class="pk-brand db" href="detailing/" aria-label="Detail Buddy Auto Care"><img class="pk-badge" src="media/detail-buddy-icon.webp" alt="" width="234" height="240"><span>Detail Buddy</span></a>
+</nav></header>
 '''
 
 

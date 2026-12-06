@@ -93,11 +93,12 @@ def trust_strip():
     return '<div class="trust"><div class="wrap"><ul>' + ''.join(f'<li>{IC["check"]}<span>{i}</span></li>' for i in items) + '</ul></div></div>\n'
 
 
-# AI-generated photos (Hugging Face Z-Image-Turbo) stored in a public dataset and linked from there.
-# To host them on this site instead, save each file as media/db-<name>.webp (hero, exterior, interior, full,
-# protection, wheels, about, packages, care). The build prefers a local file when it exists.
+# AI-generated photos (Hugging Face Z-Image-Turbo), saved on this site as media/db-<name>.webp
+# (hero, exterior, interior, full, protection, wheels, about, packages, care). The same files are also kept in the
+# public Hugging Face dataset below, which the build only uses if a local file is missing.
 import pathlib
 IMG_BASE = 'https://huggingface.co/datasets/Lalfano/detail-buddy-site-images/resolve/main/'
+HF_FILE = {'hero': 'hero-a', 'exterior': 'exterior-b', 'full': 'full-b', 'protection': 'protection-b'}   # chosen variants in the dataset
 SVC_IMG = {'exterior-detailing': 'exterior', 'interior-detailing': 'interior', 'full-detailing': 'full', 'paint-protection': 'protection'}
 ALT = {'hero': 'Glossy blue sedan in a clean detailing garage', 'exterior': 'Car hood covered in foam during a hand wash',
        'interior': 'Spotless black leather car interior', 'full': 'Freshly detailed SUV gleaming in a garage',
@@ -107,7 +108,7 @@ ALT = {'hero': 'Glossy blue sedan in a clean detailing garage', 'exterior': 'Car
 
 def img_src(name):
     local = pathlib.Path(__file__).resolve().parent.parent / 'media' / f'db-{name}.webp'
-    return f'{UP}media/db-{name}.webp' if local.exists() else f'{IMG_BASE}{name}.webp'
+    return f'{UP}media/db-{name}.webp' if local.exists() else f'{IMG_BASE}{HF_FILE.get(name, name)}.webp'
 
 
 def bg(name, prio=False):

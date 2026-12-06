@@ -101,7 +101,7 @@ h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .dh2{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0A1B40 0%,#14316F 100%);min-height:600px;display:flex;align-items:center}
 .dh2::after{content:"";position:absolute;z-index:-3;right:-10%;top:-30%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(247,155,23,.28),transparent 66%)}
 .dh2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,40,.94) 0%,rgba(6,16,40,.8) 36%,rgba(6,16,40,.25) 72%,rgba(6,16,40,.05) 100%)}
-.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block}
+.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 55%;display:block}
 .dh2 .wrap{width:100%;padding-top:72px;padding-bottom:72px}
 .dh-logo{display:block;height:128px;width:auto;margin-bottom:22px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
 .dh-copy h1{font-size:clamp(42px,6.2vw,76px);font-weight:800;letter-spacing:-.035em;line-height:1;max-width:11ch}
@@ -206,7 +206,7 @@ h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .addon .ic{width:48px;height:48px;border-radius:14px;background:var(--ice);color:var(--deep);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 /* comparison table */
-.tablewrap{overflow-x:auto}
+.tablewrap{position:relative;overflow-x:auto;display:block;max-width:100%}
 .matrix{width:100%;border-collapse:collapse;min-width:680px}
 .matrix th,.matrix td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
 .matrix thead th{background:var(--navy);color:#fff;font-weight:800;font-size:15px}
@@ -304,6 +304,14 @@ details.faq .a{padding:0 24px 22px;color:var(--muted);max-width:68ch}
 .pk-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
 .pk-top a{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .pk-top svg{width:16px;height:16px}
+.pk-head{background:#fff;border-bottom:1px solid var(--line)}
+.pk-brands{display:flex;justify-content:center;align-items:center;gap:20px;padding:12px 16px}
+.pk-brand{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:6px 16px;border-radius:18px;text-decoration:none;color:var(--navy);transition:background .15s,transform .15s}
+.pk-brand:hover{background:#EAF2FC;color:var(--navy);transform:translateY(-1px)}
+.pk-house{height:52px;width:auto;display:block}.pk-word{height:32px;width:auto;display:block}
+.pk-badge{height:52px;width:auto;display:block}.pk-brand.db span{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pk-sep{width:2px;height:40px;background:var(--line);border-radius:2px}
+@media (max-width:480px){.pk-brands{gap:6px;padding:8px 8px}.pk-brand{gap:7px;padding:6px 8px;min-height:52px}.pk-house,.pk-badge{height:40px}.pk-word{height:22px}.pk-brand.db span{font-size:17px}.pk-sep{height:32px}}
 .pick{background:linear-gradient(180deg,#fff 0%,#EAF2FC 100%);padding:44px 0 64px}
 .pick-head{text-align:center;margin-bottom:34px}
 .pick h1{text-wrap:balance;font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1.04;margin:8px 0 0}
@@ -372,9 +380,16 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
   .btnrow .btn{width:100%}
 }
 .fld{min-width:0}.fld input,.fld select,.fld textarea{width:100%;min-width:0;box-sizing:border-box}
-.matrix{max-width:100%}
 @media (max-width:380px){
   .hdr .brand .bt small{display:none}
   .hdr-right{gap:6px}
   .bizbar a{padding:9px 4px;font-size:12px}
 }
+
+.brand.bz .bz-house{height:46px;width:auto;display:block}
+.brand.bz .bt{display:flex;flex-direction:column;gap:3px}
+.brand.bz .bz-word{height:24px;width:auto;display:block}
+.brand.bz small{margin:0}
+@media (max-width:420px){.brand.bz .bz-house{height:38px!important}.brand.bz .bz-word{height:19px}.brand.bz{gap:8px;min-width:0}}
+@media (max-width:360px){.brand.bz .bz-house{height:34px!important}.brand.bz .bz-word{height:17px}}
+@media (max-width:360px){.hdr .wrap{padding-left:14px;padding-right:14px}.brand.bz .bz-word{height:15px}.brand.bz{gap:6px}}
