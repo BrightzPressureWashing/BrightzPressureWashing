@@ -1,0 +1,59 @@
+(function () {
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // mobile menu
+  var mb = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (mb && nav) {
+    mb.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus(); }
+    });
+  }
+
+  // hero video: respect reduced motion
+  var v = document.querySelector('.hero video');
+  if (v && rm) { v.removeAttribute('autoplay'); v.pause(); }
+
+  // before/after sliders
+  document.querySelectorAll('.ba').forEach(function (box) {
+    var r = box.querySelector('.range'), after = box.querySelector('img.after'), line = box.querySelector('.line');
+    r.addEventListener('input', function () { after.style.clipPath = 'inset(0 0 0 ' + r.value + '%)'; line.style.left = r.value + '%'; });
+  });
+
+  // quote form: posts to data-endpoint if one is set, otherwise opens a text message to the business
+  var f = document.getElementById('quote-form');
+  if (f) {
+    var PHONE = f.getAttribute('data-sms') || '+18505825861';
+    var st = document.getElementById('quote-status');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.querySelector('[name=website]').value) return; // honeypot
+      var d = {};
+      new FormData(f).forEach(function (val, k) { d[k] = val; });
+      var ep = f.getAttribute('data-endpoint');
+      function show(msg) { st.textContent = msg; st.hidden = false; st.focus(); }
+      if (ep) {
+        fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
+          .then(function (r) { if (!r.ok) throw 0; f.reset(); show('Thanks, ' + (d.name || 'we got it') + '. We will get back to you soon.'); })
+          .catch(function () { show('Sorry, that did not send. Please call (850) 582-5861.'); });
+        return;
+      }
+      var body = 'Hi Brightz, I would like a free quote.\nName: ' + d.name + '\nPhone: ' + d.phone +
+        (d.address ? '\nAddress/city: ' + d.address : '') + (d.service ? '\nService: ' + d.service : '') +
+        (d.message ? '\nDetails: ' + d.message : '');
+      show('Opening your messages app with your details filled in. If nothing opens, please call (850) 582-5861.');
+      window.location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(body);
+    });
+  }
+
+  // scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if (rm || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
