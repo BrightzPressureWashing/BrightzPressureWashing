@@ -26,7 +26,9 @@
   // quote form: posts to data-endpoint if one is set, otherwise opens a text message to the business
   var f = document.getElementById('quote-form');
   if (f) {
-    var PHONE = f.getAttribute('data-sms') || '+18505825861';
+    var PHONE = f.getAttribute('data-sms') || '';
+    var PHONE_TXT = f.getAttribute('data-phone') || '';
+    var BIZ = f.getAttribute('data-biz') || '';
     var st = document.getElementById('quote-status');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -38,13 +40,13 @@
       if (ep) {
         fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
           .then(function (r) { if (!r.ok) throw 0; f.reset(); show('Thanks, ' + (d.name || 'we got it') + '. We will get back to you soon.'); })
-          .catch(function () { show('Sorry, that did not send. Please call (850) 582-5861.'); });
+          .catch(function () { show('Sorry, that did not send. Please call ' + PHONE_TXT + '.'); });
         return;
       }
-      var body = 'Hi Brightz, I would like a free quote.\nName: ' + d.name + '\nPhone: ' + d.phone +
-        (d.address ? '\nAddress/city: ' + d.address : '') + (d.service ? '\nService: ' + d.service : '') +
-        (d.message ? '\nDetails: ' + d.message : '');
-      show('Opening your messages app with your details filled in. If nothing opens, please call (850) 582-5861.');
+      var body = 'Hi' + (BIZ ? ' ' + BIZ : '') + ', I would like a quote.\nName: ' + d.name + '\nPhone: ' + d.phone +
+        (d.address ? '\nAddress/city: ' + d.address : '') + (d.vehicle ? '\nVehicle: ' + d.vehicle : '') + (d.where ? '\nCity/vehicle: ' + d.where : '') +
+        (d.service ? '\nService: ' + d.service : '') + (d.message ? '\nDetails: ' + d.message : '');
+      show('Opening your messages app with your details filled in. If nothing opens, please call ' + PHONE_TXT + '.');
       window.location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(body);
     });
   }
