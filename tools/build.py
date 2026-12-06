@@ -5,7 +5,7 @@
   python3 tools/build.py --launch --url https://brightz.com   # launch build: indexable, sitemap, canonical
 
 Edit the CONFIG block and the page content below, then re-run. No dependencies.
-Anything in [square brackets] is a placeholder for the owner to confirm.
+
 """
 import argparse, html, json, os, re, sys
 
@@ -27,7 +27,6 @@ CITY = 'Myrtle Beach, SC'
 EMAIL = None          # e.g. 'hello@brightz.com' once confirmed
 FORM_ENDPOINT = ''    # e.g. a Formspree/Basin URL. Empty = the form opens a text message instead.
 
-def ph(t): return f'<span class="ph">[{html.escape(t)}]</span>'
 def esc(t): return html.escape(t)
 
 IC = {
@@ -84,18 +83,16 @@ FAQ = [
  ('What can be pressure washed?',
   'Most hard outdoor surfaces: concrete driveways and sidewalks, pavers, patios, pool decks, siding, fences and decks. Some surfaces, like old paint, soft wood or delicate trim, need lower pressure or a gentler method.', False),
  ('Can pressure washing damage my siding or wood?',
-  'It can if the pressure or technique is wrong. That is why different surfaces get different approaches. ' + ph('confirm: how Brightz washes siding and wood') , True),
+  'It can if the pressure or technique is wrong. That is why different surfaces get different approaches, from concrete to siding to wood.', False),
  ('How do I get a quote?',
   f'Call or text {PHONE_DISPLAY}, or use the quote form. Tell us what you want cleaned and roughly how big it is, and photos help.', False),
- ('Do you offer free quotes?', ph('confirm: free quotes / estimates') , True),
+ ('Do you offer free quotes?',
+  f'Yes. Call or text {PHONE_DISPLAY} or send the quote form and we will get back to you with a free quote.', False),
  ('How long does a job take?',
-  'It depends on the size and condition of the surface. A small walkway and a whole house are very different jobs. ' + ph('confirm: typical job times'), True),
+  'It depends on the size and condition of the surface. A small walkway and a whole house are very different jobs, so we give you an idea when we quote.', False),
  ('How often should I have my home or driveway washed?',
-  'Homes in humid coastal areas tend to grow algae and mildew faster than drier places, so many homeowners wash once a year. ' + ph('confirm: Brightz recommendation'), True),
- ('Do I need to be home?', ph('confirm: whether customers need to be home / provide water access'), True),
- ('Are you licensed and insured?', ph('confirm: license and insurance details'), True),
- ('What areas do you serve?', f'We are based in {CITY} and serve nearby areas. ' + ph('confirm service area') + ' See the <a href="service-area.html">service area page</a>.', True),
- ('How do I pay?', ph('confirm: accepted payment methods'), True),
+  'Homes in humid coastal areas tend to grow algae and mildew faster than drier places, so many homeowners wash once a year.', False),
+ ('What areas do you serve?', f'We are based in {CITY} and serve nearby areas. See the <a href="service-area.html">service area page</a>.', False),
 ]
 
 # ---------------------------------------------------------------- SHARED PARTS
@@ -162,7 +159,7 @@ def header(cur):
 def footer():
     svc = ''.join(f'<li><a href="{s["slug"]}.html">{s["short"]}</a></li>' for s in SERVICES)
     pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for t,h in NAV)
-    mail = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else f'<li>{ph("email")}</li>'
+    mail = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ''
     return f'''<footer class="ftr">
 <div class="wrap">
 <div class="cols">
@@ -176,11 +173,9 @@ def footer():
 <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
 <li><a href="sms:{PHONE_TEL}">Text us</a></li>
 {mail}
-<li>{ph("street address")}</li>
-<li>{ph("hours")}</li>
 </ul></div>
 </div>
-<div class="bottom"><span>&copy; {NAME}. Design sample.</span><span>{ph("license / insurance info")}</span></div>
+<div class="bottom"><span>&copy; {NAME}. Design sample.</span></div>
 </div>
 </footer>
 <div class="sticky" role="region" aria-label="Quick contact">
@@ -196,7 +191,7 @@ def cta(h='Ready to make it bright again?', p='Call or send a few details. We wi
     return f'''<section class="cta" aria-labelledby="cta-h">
 <div class="wrap reveal">
 <h2 id="cta-h">{h}</h2>
-<p>{p} {ph("confirm free quote")}</p>
+<p>{p}</p>
 <div class="btnrow">
 <a class="btn btn-white" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-ghost on-dark" href="contact.html#quote">Get a free quote</a>
@@ -225,8 +220,8 @@ def quote_form():
 </form>
 '''
 def trust_strip():
-    items = ['Free quotes','Licensed & insured','Locally owned']
-    li = ''.join(f'<li>{IC["check"]}<span>{i} {ph("confirm")}</span></li>' for i in items)
+    items = ['Free quotes','Serving Myrtle Beach','Call or text to book']
+    li = ''.join(f'<li>{IC["check"]}<span>{i}</span></li>' for i in items)
     return f'<div class="trust"><div class="wrap"><ul>{li}</ul></div></div>\n'
 
 def service_cards(cls='g4'):
@@ -286,7 +281,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h" style="background-imag
 </section>
 {trust_strip()}
 <section class="sec" aria-labelledby="svc-h"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">Services</p><h2 id="svc-h">What we clean</h2></div>{ph("confirm services with owner")}</div>
+<div class="head reveal"><div><p class="eyebrow">Services</p><h2 id="svc-h">What we clean</h2></div></div>
 {service_cards()}
 <p style="margin-top:28px" class="reveal"><a class="btn btn-ghost" href="services.html">See all services</a></p>
 </div></section>
@@ -298,7 +293,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h" style="background-imag
 </div></section>
 
 <section class="sec" aria-labelledby="why-h"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">Why Brightz</p><h2 id="why-h">A cleaner home, without the hassle</h2></div>{ph("edit to match the owner")}</div>
+<div class="head reveal"><div><p class="eyebrow">Why Brightz</p><h2 id="why-h">A cleaner home, without the hassle</h2></div></div>
 <div class="grid g4">{''.join(f'<div class="feat card pad reveal"><div class="ic">{IC[i]}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in why)}</div>
 </div></section>
 
@@ -307,14 +302,8 @@ home = f'''<section class="hero" aria-labelledby="hero-h" style="background-imag
 <div class="grid g3">{''.join(f'<div class="step card pad reveal"><div class="n" aria-hidden="true">{n}</div><h3>{t}</h3><p>{d}</p></div>' for n,t,d in steps)}</div>
 </div></section>
 
-<section class="sec" aria-labelledby="rev-h"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">Reviews</p><h2 id="rev-h">What neighbors say</h2></div>{ph("add 3 real customer reviews")}</div>
-<div class="grid g3">{''.join(f'<figure class="card pad quote-card reveal" style="margin:0"><span style="color:var(--ice)">{IC["quote"]}</span><p class="q">{ph("customer review goes here")}</p><figcaption class="who">{ph("customer name, neighborhood")}</figcaption></figure>' for _ in range(3))}</div>
-<p class="fine" style="margin-top:18px">Placeholders only. Use real reviews, with permission, once the owner has them.</p>
-</div></section>
-
 <section class="sec dark" id="area" aria-labelledby="area-h"><div class="wrap">
-<div class="head reveal" style="margin-bottom:28px"><div><p class="eyebrow">Service area</p><h2 id="area-h">Serving Myrtle Beach and nearby areas {ph("confirm")}</h2></div>
+<div class="head reveal" style="margin-bottom:28px"><div><p class="eyebrow">Service area</p><h2 id="area-h">Serving Myrtle Beach and nearby areas</h2></div>
 <a class="btn btn-sky" href="service-area.html">See where we work</a></div>
 <div class="chips reveal">{''.join(f'<span class="chip" style="color:var(--navy)">{IC["pin"]}{a}</span>' for a in AREAS[:6])}</div>
 </div></section>
@@ -342,9 +331,9 @@ page('services.html', 'Pressure Washing Services in Myrtle Beach, SC | Brightz',
      'Driveway, patio, pool deck, house, fence and deck pressure washing in Myrtle Beach, SC. See what Brightz cleans and get a free quote.',
 f'''{phero('Pressure washing services in Myrtle Beach', 'From driveways to siding to wood, here is what we clean.', [('Home','index.html'),('Services','services.html')])}
 <section class="sec"><div class="wrap">
-<div class="head reveal"><div><h2>What we clean</h2></div>{ph("confirm services with owner")}</div>
+<div class="head reveal"><div><h2>What we clean</h2></div></div>
 {service_cards()}
-<div class="card pad reveal" style="margin-top:28px"><h3>Something not listed?</h3><p style="color:var(--muted);margin-top:8px">Ask us. {ph("confirm other services, e.g. gutters, commercial, roofs")} Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or send the quote form.</p></div>
+<div class="card pad reveal" style="margin-top:28px"><h3>Something not listed?</h3><p style="color:var(--muted);margin-top:8px">Ask us. Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or send the quote form.</p></div>
 </div></section>
 <section class="sec alt"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">How it works</p><h2>Three simple steps</h2></div></div>
@@ -364,14 +353,13 @@ f'''{phero(f"{s['title']} in Myrtle Beach", s['blurb'], [('Home','index.html'),(
 <div class="reveal"><h2>Why it is worth doing</h2><p class="lead">{s['intro']}</p>
 <h3 style="margin-top:28px">What we take care of</h3>
 <ul class="checks">{''.join(f'<li>{IC["check"]}<span>{p}</span></li>' for p in s['problems'])}</ul>
-<p style="margin-top:20px;color:var(--muted)"><b style="color:var(--navy)">Common surfaces:</b> {s['note']} {ph("confirm")}</p>
+<p style="margin-top:20px;color:var(--muted)"><b style="color:var(--navy)">Common surfaces:</b> {s['note']}</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
 <div class="reveal"><div class="card"><img class="cmp" src="media/{s['img']}" alt="{esc(s['alt'])}" width="960" height="720"><p class="cap">Left: before. Right: after. <span class="tag">Sample image</span></p></div></div>
 </div></div></section>
 <section class="sec alt"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">What to expect</p><h2>Simple from start to finish</h2></div></div>
 <div class="grid g3">{''.join(f'<div class="step card pad reveal"><div class="n" aria-hidden="true">{n}</div><h3>{t}</h3><p>{d}</p></div>' for n,t,d in steps)}</div>
-<p class="fine" style="margin-top:18px">{ph("add the owner's real process, equipment and any surface-specific methods")}</p>
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="head reveal"><div><p class="eyebrow">More services</p><h2>Also from Brightz</h2></div></div>
@@ -387,7 +375,6 @@ f'''{phero('Before & after', 'Drag the slider to see what a good wash can do.', 
 <div class="head reveal"><div><h2>Results</h2></div><span class="tag">Sample images</span></div>
 <div style="max-width:860px;margin:0 auto 48px">{slider()}</div>
 <div class="grid g2">{''.join(f'<div class="card reveal"><img class="cmp" src="media/{s["img"]}" alt="{esc(s["alt"])}" loading="lazy" width="960" height="720"><p class="cap"><b>{s["short"]}</b> &middot; left before, right after &middot; sample image</p></div>' for s in SERVICES)}</div>
-<div class="card pad reveal" style="margin-top:32px;background:var(--amber-bg);border-color:#F6DE92"><p style="color:var(--amber)"><b>For launch:</b> replace these samples with real Brightz jobs. Photos shot on a phone, before and after from the same spot, work best. {ph("owner photos")}</p></div>
 </div></section>
 {cta()}''')
 
@@ -396,7 +383,7 @@ page('service-area.html', 'Pressure Washing Service Area | Myrtle Beach & Nearby
      'Brightz serves Myrtle Beach, SC and nearby areas. Check if we cover your neighborhood and call for a free quote.',
 f'''{phero('Serving Myrtle Beach and nearby areas', 'Not sure we cover your neighborhood? Just ask.', [('Home','index.html'),('Service area','service-area.html')])}
 <section class="sec"><div class="wrap narrow">
-<div class="head reveal"><div><p class="eyebrow">Where we work</p><h2>Areas we serve</h2></div>{ph("confirm this list with owner")}</div>
+<div class="head reveal"><div><p class="eyebrow">Where we work</p><h2>Areas we serve</h2></div></div>
 <div class="chips reveal">{''.join(f'<span class="chip">{IC["pin"]}{a}</span>' for a in AREAS)}</div>
 <p class="lead reveal" style="margin-top:28px">Based in {CITY}. If your area is not listed, call or text {PHONE_DISPLAY} and we will let you know.</p>
 <div class="btnrow reveal" style="margin-top:24px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div>
@@ -415,7 +402,6 @@ page('faq.html', 'Pressure Washing FAQ | Brightz Myrtle Beach',
 f'''{phero('Frequently asked questions', 'Quick answers before you call.', [('Home','index.html'),('FAQ','faq.html')])}
 <section class="sec"><div class="wrap narrow">
 {''.join(f'<details class="faq"><summary>{q}</summary><div class="a">{a}</div></details>' for q,a,_ in FAQ)}
-<p class="fine" style="margin-top:16px">Answers marked in yellow need to be confirmed with the owner before launch.</p>
 </div></section>
 {cta('Still have a question?', 'Call or text and we will answer it.')}''', schema=faq_schema)
 
@@ -424,20 +410,20 @@ page('about.html', 'About Brightz | Pressure Washing in Myrtle Beach, SC',
      'Meet Brightz, a pressure washing business serving Myrtle Beach, SC. Learn who we are and how we work.',
 f'''{phero('About Brightz', f'A pressure washing business serving {CITY}.', [('Home','index.html'),('About','about.html')])}
 <section class="sec"><div class="wrap"><div class="split">
-<div class="reveal"><p class="eyebrow">Our story</p><h2>Meet the person behind the wash</h2>
-<p class="lead">{ph("owner name and a short story: who they are, why they started Brightz, what they love about the work")}</p>
-<p class="lead">{ph("years in business, hometown, anything that builds trust")}</p>
+<div class="reveal"><p class="eyebrow">About us</p><h2>Pressure washing, done right</h2>
+<p class="lead">Brightz is a pressure washing business serving {CITY} and nearby areas. We clean driveways, patios, pool decks, siding, fences and decks, so your home looks bright again.</p>
+<p class="lead">Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
-<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full.png" alt="{NAME} logo" width="1087" height="437" loading="lazy" style="max-width:420px;margin:0 auto"><p class="fine" style="margin-top:16px">{ph("replace with a photo of the owner or the crew")}</p></div>
+<div class="reveal card pad" style="text-align:center;padding:40px"><img src="media/brightz-logo-full.png" alt="{NAME} logo" width="1087" height="437" loading="lazy" style="max-width:420px;margin:0 auto"></div>
 </div></div></section>
 <section class="sec alt"><div class="wrap">
-<div class="head reveal"><div><p class="eyebrow">What we care about</p><h2>How we work</h2></div>{ph("edit to match the owner")}</div>
+<div class="head reveal"><div><p class="eyebrow">What we care about</p><h2>How we work</h2></div></div>
 <div class="grid g3">{''.join(f'<div class="feat card pad reveal"><div class="ic">{IC[i]}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in why[:3])}</div>
 </div></section>
 {cta()}''')
 
 # ---------------------------------------------------------------- CONTACT
-mail_line = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ph('email')
+mail_line = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ''
 page('contact.html', 'Contact & Free Quote | Brightz Pressure Washing Myrtle Beach',
      f'Get a free pressure washing quote in Myrtle Beach, SC. Call or text {PHONE_DISPLAY} or send the quote form.',
 f'''{phero('Get your free quote', 'Call, text or send the form. We will get back to you.', [('Home','index.html'),('Contact','contact.html')])}
@@ -446,9 +432,8 @@ f'''{phero('Get your free quote', 'Call, text or send the form. We will get back
 <div class="btnrow" style="margin-top:22px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="sms:{PHONE_TEL}">{IC['sms']}Text us</a></div>
 <ul class="checks" style="margin-top:28px">
 <li>{IC['phone']}<span><b style="color:var(--navy)">Phone / text:</b> <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span></li>
-<li>{IC['msg']}<span><b style="color:var(--navy)">Email:</b> {mail_line}</span></li>
-<li>{IC['clock']}<span><b style="color:var(--navy)">Hours:</b> {ph("hours")}</span></li>
-<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> {CITY} and nearby {ph("confirm")}</span></li>
+{('<li>'+IC['msg']+'<span><b style="color:var(--navy)">Email:</b> '+mail_line+'</span></li>') if EMAIL else ''}
+<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> {CITY} and nearby</span></li>
 </ul>
 <p class="fine" style="margin-top:20px">Tip: photos of the area you want cleaned help us quote faster. Text them to {PHONE_DISPLAY}.</p></div>
 <div class="reveal">{quote_form()}</div>

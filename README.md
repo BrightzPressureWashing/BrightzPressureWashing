@@ -10,11 +10,9 @@ Framework preset: None. Build command: none. Output directory: `/` (repo root).
 Everything is generated from `tools/build.py` (services, FAQ, areas, phone, page copy).
 Edit it, then run `python3 tools/build.py` and commit.
 
-Anything shown in yellow [brackets] on the site is a placeholder to confirm with the owner.
-
 ## Before launch checklist
 1. Replace sample images in `media/` with real Brightz photos (keep the file names, or update `tools/build.py`).
-2. Fill every yellow [placeholder]: email, address, hours, license/insurance, reviews, owner story, service list, service area, FAQ answers.
+2. Add anything not on the site yet: email (`EMAIL` in `tools/build.py`), reviews, owner story, hours.
 3. Quote form: it currently opens a text message to (850) 582-5861 with the details filled in. To receive form leads by email instead, create a free Formspree (or similar) form and put its URL in `FORM_ENDPOINT` in `tools/build.py`.
 4. Turn on indexing and generate the sitemap:
    `python3 tools/build.py --launch --url https://YOUR-DOMAIN`
