@@ -501,3 +501,8 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 @media (min-width:721px){.bkb-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .bkb-tips{margin:14px 0 0;padding:12px 14px 12px 30px;background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;font-size:14px;color:var(--navy);display:grid;gap:6px}
+
+.bkb-tot dt{white-space:nowrap}
+.bkb-tot dd{white-space:nowrap}
+.bkb-sub{margin:-2px 0 0;font-size:13px;color:var(--muted);text-align:left}
+.bkb-hint{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--muted)}
