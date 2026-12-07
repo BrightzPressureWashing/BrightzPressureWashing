@@ -345,9 +345,27 @@ def booking_chooser(S):
                 f'<div class="bk-main"><h3>{html.escape(i["name"])}</h3><p class="bk-desc">{html.escape(i.get("blurb", ""))}</p>{pr}</div>'
                 f'<div class="bk-side"><span class="bk-time">{t}</span><span class="btn btn-primary">Book this</span></div></a>')
     rows = ''.join(row(i) for i in items)
-    return (f'<section class="sec"><div class="wrap narrow"><div class="bk-list">{rows}</div>'
+    b = _booking_builder(S)
+    if b:
+        cfg = dict(b, phone=PHONE_DISPLAY, tel=PHONE_TEL)
+        attr = html.escape(json.dumps(cfg, separators=(',', ':')), quote=True)
+        body = (f'<div class="bkb" id="bkb" data-cfg="{attr}"></div>'
+                f'<noscript><div class="bk-list">{rows}</div></noscript>')
+    else:
+        body = f'<div class="bk-list">{rows}</div>'
+    return (f'<section class="sec"><div class="wrap narrow">{body}'
             f'<p class="bk-note"><b>Nothing is charged when you book.</b> You pay after the job, and we confirm the final price before we start.</p>'
             f'<p class="bk-note" style="margin-top:10px">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
+
+
+def _booking_builder(S):
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'booking.json')) as fh:
+            v = json.load(fh).get(S.get('key', '')) or {}
+    except (OSError, ValueError):
+        return None
+    b = v.get('builder') if isinstance(v, dict) else None
+    return b if isinstance(b, dict) and str(b.get('url', '')).startswith('https://') and b.get('services') else None
 
 
 def price_table(rows, note='', title='Pricing'):

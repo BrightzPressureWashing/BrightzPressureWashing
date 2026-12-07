@@ -71,10 +71,146 @@
     });
   }
 
+  // guided booking (book.html): pick size/job, add more, then choose a time on Cal.com
+  var bkb = document.getElementById('bkb');
+  if (bkb) {
+    var cfg = null;
+    try { cfg = JSON.parse(bkb.getAttribute('data-cfg')); } catch (e) { cfg = null; }
+    if (cfg && cfg.services) (function () {
+      var items = [], cur = {}, mode = 'build', extras = '';
+      var unit = cfg.unit || 'item', U = cfg.unit_title || 'Item';
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function money(n) { return '$' + n; }
+      function dur(m) {
+        if (m < 60) return m + ' min';
+        var h = m / 60; return (h === 1 ? '1 hour' : (Math.round(h * 10) / 10) + ' hours');
+      }
+      function optOf(it) { return cfg.services[it.svc].options[cfg.first ? it.first : it.opt]; }
+      function labelOf(it) {
+        var s = cfg.services[it.svc], o = optOf(it);
+        var first = cfg.first ? cfg.first.options[it.first] : (s.options.length > 1 ? o.label : '');
+        return [first, s.name].filter(Boolean).join(' · ');
+      }
+      function totals() {
+        var p = 0, q = false, m = 0;
+        items.forEach(function (it) { var o = optOf(it); if (o.price == null) q = true; else p += o.price; m += o.minutes; });
+        var booked = Math.max(30, Math.ceil(m / 30) * 30);
+        return { price: p, quote: q, minutes: m, booked: booked, tooLong: booked > (cfg.max_minutes || 480) };
+      }
+      function priceText(o) { return o.price == null ? 'Quote after we see it' : 'Starting at ' + money(o.price); }
+      function notes() {
+        var lines = items.map(function (it, i) {
+          var o = optOf(it);
+          return U + ' ' + (i + 1) + ': ' + labelOf(it) + (o.price == null ? ' (quote)' : ' (starting at ' + money(o.price) + ')');
+        });
+        var t = totals();
+        if (t.price || t.quote) lines.push('Estimate: ' + (t.price ? 'starting at ' + money(t.price) : '') + (t.price && t.quote ? ' plus ' : '') + (t.quote ? 'items to be quoted' : ''));
+        if (extras.trim()) lines.push('Extras: ' + extras.trim());
+        if (cfg.notes_prompt) lines.push('', cfg.notes_prompt);
+        return lines.join('\n');
+      }
+      function link() { var t = totals(); return cfg.url + '?duration=' + t.booked + '&notes=' + encodeURIComponent(notes()); }
+      function complete() {
+        if (cur.svc == null) return false;
+        if (cfg.first) { if (cur.first == null) return false; }
+        else if (cfg.services[cur.svc].options.length > 1 && cur.opt == null) return false;
+        return true;
+      }
+      function pick(k, v) {
+        cur[k] = v;
+        if (k === 'svc' && !cfg.first) { cur.opt = cfg.services[v].options.length === 1 ? 0 : null; }
+        if (complete()) { items.push(cur); cur = {}; mode = 'ask'; }
+        render();
+      }
+      function chips(label, arr, sel, key, textFn) {
+        return '<div class="bkb-group"><p class="bkb-q">' + esc(label) + '</p><div class="bkb-chips">' + arr.map(function (a, i) {
+          return '<button type="button" class="bkb-chip" data-k="' + key + '" data-v="' + i + '" aria-pressed="' + (sel === i) + '">' + textFn(a, i) + '</button>';
+        }).join('') + '</div></div>';
+      }
+      function svcCards() {
+        return '<div class="bkb-group"><p class="bkb-q">' + esc(cfg.service_label || 'What would you like done?') + '</p><div class="bkb-cards">' +
+          cfg.services.map(function (s, i) {
+            var o, price, time;
+            if (cfg.first) { o = s.options[cur.first]; price = priceText(o); time = o.time || 'About ' + dur(o.minutes); }
+            else {
+              var ps = s.options.filter(function (x) { return x.price != null; }).map(function (x) { return x.price; });
+              price = ps.length ? 'Starting at ' + money(Math.min.apply(null, ps)) : 'Quote after we see it';
+              time = '';
+            }
+            return '<button type="button" class="bkb-card" data-k="svc" data-v="' + i + '" aria-pressed="' + (cur.svc === i) + '"><span class="bkb-name">' + esc(s.name) + '</span>' +
+              '<span class="bkb-blurb">' + esc(s.blurb || '') + '</span><span class="bkb-meta"><b>' + price + '</b>' + (time ? '<i>' + esc(time) + '</i>' : '') + '</span></button>';
+          }).join('') + '</div></div>';
+      }
+      function build() {
+        var h = '<div class="bkb-step"><h2 class="bkb-title">' + esc(U) + ' ' + (items.length + 1) + '</h2>';
+        if (cfg.first) {
+          h += chips(cfg.first.label, cfg.first.options, cur.first == null ? -1 : cur.first, 'first', function (a) { return esc(a); });
+          if (cur.first != null) h += svcCards();
+        } else {
+          h += svcCards();
+          if (cur.svc != null && cfg.services[cur.svc].options.length > 1) {
+            h += chips(cfg.option_label || 'Which one?', cfg.services[cur.svc].options, cur.opt == null ? -1 : cur.opt, 'opt', function (o) {
+              return '<span>' + esc(o.label) + '</span><b>' + (o.price == null ? 'Quote' : money(o.price)) + '</b>';
+            });
+          }
+        }
+        return h + '</div>';
+      }
+      function summary() {
+        if (!items.length) return '';
+        return '<ul class="bkb-items">' + items.map(function (it, i) {
+          var o = optOf(it);
+          return '<li><div><b>' + esc(U) + ' ' + (i + 1) + '</b><span>' + esc(labelOf(it)) + '</span></div><div class="bkb-r"><b>' + (o.price == null ? 'Quote' : money(o.price)) +
+            '</b><button type="button" class="bkb-x" data-rm="' + i + '" aria-label="Remove ' + esc(U) + ' ' + (i + 1) + '">Remove</button></div></li>';
+        }).join('') + '</ul>';
+      }
+      function ask() {
+        return '<div class="bkb-ask"><p class="bkb-q">' + esc(cfg.add_label || 'Add another?') + '</p><div class="bkb-yn">' +
+          '<button type="button" class="btn btn-ghost" data-act="yes">Yes</button><button type="button" class="btn btn-primary" data-act="no">No</button></div></div>';
+      }
+      function done() {
+        var t = totals(), h = '<div class="bkb-done"><dl class="bkb-tot">';
+        h += '<div><dt>Estimated price</dt><dd>' + (t.price ? 'Starting at ' + money(t.price) : '') + (t.price && t.quote ? ' + ' : '') + (t.quote ? 'quoted items' : '') + '</dd></div>';
+        h += '<div><dt>Time we will reserve</dt><dd>' + (t.tooLong ? 'More than a day' : dur(t.booked)) + '</dd></div></dl>';
+        h += '<label class="bkb-lbl" for="bkb-extras">' + esc(cfg.extras_label || 'Anything else?') + '</label><textarea id="bkb-extras" rows="2" placeholder="' + esc(cfg.extras_hint || '') + '">' + esc(extras) + '</textarea>';
+        if (t.tooLong) h += '<p class="bkb-warn">That is a lot of work for one visit. Please call or text <a href="tel:' + esc(cfg.tel) + '">' + esc(cfg.phone) + '</a> and we will set it up.</p>';
+        else h += '<a class="btn btn-primary bkb-go" id="bkb-go" href="' + esc(link()) + '" target="_blank" rel="noopener">Choose a day and time</a>';
+        h += '<button type="button" class="bkb-more" data-act="yes">+ Add another ' + esc(unit) + '</button></div>';
+        return h;
+      }
+      function render() {
+        var h = summary();
+        if (mode === 'build') h += build();
+        else if (mode === 'ask') h += ask();
+        else h += done();
+        bkb.innerHTML = h;
+        var ta = document.getElementById('bkb-extras');
+        if (ta) ta.addEventListener('input', function () { extras = ta.value; var g = document.getElementById('bkb-go'); if (g) g.href = link(); });
+      }
+      bkb.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-k],[data-act],[data-rm]');
+        if (!t || !bkb.contains(t)) return;
+        if (t.hasAttribute('data-rm')) {
+          items.splice(parseInt(t.getAttribute('data-rm'), 10), 1);
+          if (!items.length) { mode = 'build'; cur = {}; } else if (mode === 'build') { mode = 'ask'; cur = {}; }
+          render(); return;
+        }
+        if (t.hasAttribute('data-act')) {
+          if (t.getAttribute('data-act') === 'yes') { mode = 'build'; cur = {}; } else mode = 'done';
+          render(); var s = bkb.querySelector('.bkb-step,.bkb-done'); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'nearest' });
+          return;
+        }
+        pick(t.getAttribute('data-k'), parseInt(t.getAttribute('data-v'), 10));
+        var ask1 = bkb.querySelector('.bkb-ask'); if (ask1 && ask1.scrollIntoView) ask1.scrollIntoView({ block: 'nearest' });
+      });
+      render();
+    })();
+  }
+
   // sticky call/book bar: tuck it away while the page's own call/book buttons are on screen, so they never overlap
   var bar = document.querySelector('.sticky');
   var rows = document.querySelectorAll('.btnrow');
-  if (bar && document.querySelector('.bk-list')) {
+  if (bar && document.querySelector('.bk-list, #bkb')) {
     // booking chooser page: the services are the buttons, so leave the bar tucked away
   } else if (bar && rows.length && 'IntersectionObserver' in window) {
     var seen = new Set();

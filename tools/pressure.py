@@ -264,7 +264,7 @@ f'''{phero('Frequently asked questions', 'Quick answers before you call.', [('Ho
     if bk:
         page('book.html', 'Book Pressure Washing Online | Brightz Myrtle Beach',
              'Pick a pressure washing service and choose a time that works for you. Driveways, house washing, decks and more in Myrtle Beach, SC.',
-             phero('Book online', 'Pick a service, then choose a time that works for you.', [('Home', 'index.html'), ('Book online', 'book.html')]) + bk)
+             phero('Book online', 'Tell us what you need, then pick a day and time.', [('Home', 'index.html'), ('Book online', 'book.html')]) + bk)
 
     # ---- about
     page('about.html', 'About Brightz | Pressure Washing in Myrtle Beach, SC',

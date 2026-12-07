@@ -2,12 +2,7 @@
   "_help": "Booking links per business. 'default' is what the general Book online buttons open: use 'book.html' to open a page that lists every service, or a plain https link. 'pages' gives a single service page its own direct link. 'services' lists the choices on book.html (minutes = job length shown to customers). Leave empty to keep the Get a quote buttons, then run: python3 tools/build.py",
   "pw": {
     "default": "book.html",
-    "pages": {
-      "driveway-cleaning.html": "https://cal.com/luciano-9bvwdv/driveway-wash",
-      "house-washing.html": "https://cal.com/luciano-9bvwdv/house-wash",
-      "fence-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning",
-      "patio-pool-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning"
-    },
+    "pages": {},
     "services": [
       {
         "name": "Driveway & walkway wash",
@@ -19,7 +14,7 @@
         "name": "House wash",
         "minutes": 120,
         "blurb": "Soft-wash and pressure washing for siding. Gutters, roof wash and other extras can be bundled ($145 to $500).",
-        "url": "https://cal.com/luciano-9bvwdv/house-wash",
+        "url": "https://cal.com/luciano-9bvwdv/book-pressure-washing",
         "prices": [
           [
             "Single or double wide",
@@ -45,22 +40,86 @@
         "blurb": "Decks, patios, pool decks and fences.",
         "url": "https://cal.com/luciano-9bvwdv/deck-cleaning"
       }
-    ]
+    ],
+    "builder": {
+      "url": "https://cal.com/luciano-9bvwdv/book-pressure-washing",
+      "unit": "job",
+      "unit_title": "Job",
+      "add_label": "Add another job?",
+      "max_minutes": 480,
+      "service_label": "What would you like cleaned?",
+      "option_label": "What kind of home is it?",
+      "notes_prompt": "Please add anything that helps us quote, such as the size of the area:",
+      "extras_label": "Anything else? (optional)",
+      "extras_hint": "Gutter cleaning, roof wash, awnings and leaf raking can be bundled with a house wash ($145 to $500 for the works, depending on size).",
+      "services": [
+        {
+          "name": "Driveway & walkway wash",
+          "blurb": "Concrete driveways, walkways and sidewalks.",
+          "options": [
+            {
+              "label": "Driveway or walkway",
+              "price": null,
+              "minutes": 90,
+              "time": "About 1.5 hours"
+            }
+          ]
+        },
+        {
+          "name": "House wash",
+          "blurb": "Soft-wash and pressure washing for siding.",
+          "options": [
+            {
+              "label": "Single or double wide, with porch",
+              "price": 75,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "label": "Modular home",
+              "price": 125,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "label": "Mid-size house",
+              "price": 145,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "label": "Two-story house",
+              "price": 225,
+              "minutes": 120,
+              "time": "About 2 hours"
+            }
+          ]
+        },
+        {
+          "name": "Deck, patio & fence cleaning",
+          "blurb": "Decks, patios, pool decks and fences.",
+          "options": [
+            {
+              "label": "Deck, patio or fence",
+              "price": null,
+              "minutes": 120,
+              "time": "About 2 hours"
+            }
+          ]
+        }
+      ]
+    }
   },
   "db": {
     "default": "book.html",
-    "pages": {
-      "interior-detailing.html": "https://cal.com/luciano-9bvwdv/interior-detail",
-      "full-detailing.html": "https://cal.com/luciano-9bvwdv/full-detail",
-      "car-wash.html": "https://cal.com/luciano-9bvwdv/basic-wash"
-    },
+    "pages": {},
     "services": [
       {
         "name": "Basic car wash",
         "minutes": 60,
         "time": "About 45 minutes to 2 hours",
         "blurb": "Hand wash, wheels, tires and glass. Pick 1, 1.5 or 2 hours when you book.",
-        "url": "https://cal.com/luciano-9bvwdv/basic-wash",
+        "url": "https://cal.com/luciano-9bvwdv/book-detailing",
         "prices": [
           [
             "Sedan",
@@ -128,6 +187,106 @@
           ]
         ]
       }
-    ]
+    ],
+    "builder": {
+      "url": "https://cal.com/luciano-9bvwdv/book-detailing",
+      "unit": "vehicle",
+      "unit_title": "Vehicle",
+      "add_label": "Add another vehicle?",
+      "max_minutes": 480,
+      "first": {
+        "label": "What size is the vehicle?",
+        "options": [
+          "Sedan",
+          "Mid-size SUV",
+          "Large SUV",
+          "Extra-large"
+        ]
+      },
+      "service_label": "What would you like done?",
+      "notes_prompt": "Please list each vehicle's year, make and model in the vehicle box above.",
+      "extras_label": "Anything else? (optional)",
+      "extras_hint": "Add-ons such as pet hair removal or odor treatment run about $10 to $50 depending on the vehicle.",
+      "services": [
+        {
+          "name": "Basic car wash",
+          "blurb": "Hand wash, wheels, tires and glass.",
+          "options": [
+            {
+              "price": 35,
+              "minutes": 60,
+              "time": "45 minutes to 1 hour"
+            },
+            {
+              "price": 45,
+              "minutes": 90,
+              "time": "About 1 to 1.5 hours"
+            },
+            {
+              "price": 55,
+              "minutes": 120,
+              "time": "Up to 2 hours"
+            },
+            {
+              "price": 70,
+              "minutes": 120,
+              "time": "Up to 2 hours"
+            }
+          ]
+        },
+        {
+          "name": "Interior detail + basic exterior",
+          "blurb": "Deep interior clean plus a basic wash outside.",
+          "options": [
+            {
+              "price": 80,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "price": 95,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "price": 105,
+              "minutes": 120,
+              "time": "About 2 hours"
+            },
+            {
+              "price": 115,
+              "minutes": 120,
+              "time": "About 2 hours"
+            }
+          ]
+        },
+        {
+          "name": "Full detail",
+          "blurb": "Complete inside and out. Wax and paint protection are separate.",
+          "options": [
+            {
+              "price": 100,
+              "minutes": 240,
+              "time": "About 4 hours"
+            },
+            {
+              "price": 125,
+              "minutes": 240,
+              "time": "About 4 hours"
+            },
+            {
+              "price": 145,
+              "minutes": 240,
+              "time": "About 4 hours"
+            },
+            {
+              "price": 165,
+              "minutes": 240,
+              "time": "About 4 hours"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
