@@ -20,12 +20,12 @@ def price_rows(slug):
 
 SERVICES = [
  dict(slug='car-wash', short='Basic car wash', title='Basic Car Wash', icon='drop', tone=1,
-      blurb='A careful hand wash that gets the dirt off paint, wheels and glass. We come to you.',
-      intro='Sun, salt air, pollen and road film build up fast on the coast. A basic wash lifts the grime and leaves the car clean and ready to drive, right at your home or work.',
+      blurb='A careful hand wash that gets the dirt off paint, wheels and glass.',
+      intro='Sun, salt air, pollen and road film build up fast on the coast. A basic wash lifts the grime and leaves the car clean and ready to drive.',
       includes=['Hand wash and gentle hand dry', 'Wheels and tires cleaned', 'Exterior glass cleaned', 'Tires dressed for a clean, finished look'],
       good=['Regular upkeep between full details', 'Before a trip, a sale or an event', 'A quick, affordable clean without the full treatment'],
-      time='About 1 hour for a small car, up to 2 hours for a larger or dirtier vehicle',
-      faq=[('How long does a basic wash take?', 'Usually about an hour for a small car. Larger vehicles or ones that are very dirty can take up to about two hours.'),
+      time='45 minutes to an hour for a small car, up to about 2 hours for a larger or dirtier one',
+      faq=[('How long does a basic wash take?', 'About 45 minutes to an hour for a small car, depending on how dirty it is. Larger or very dirty vehicles can take up to about two hours.'),
            ('Does a basic wash include wax?', 'No. Wax, sealant and paint protection are separate. See our <a href="paint-protection.html">paint enhancement and protection</a> service, or ask us for a quote.')]),
  dict(slug='interior-detailing', short='Interior detailing', title='Interior Detailing', icon='wheel', tone=2,
       blurb='A deep clean for seats, carpets, dash and every corner you touch every day, with a basic exterior wash.',
@@ -33,7 +33,7 @@ SERVICES = [
       includes=['Thorough vacuum of seats, carpets and trunk', 'Dash, console and door panels cleaned', 'Vents, cup holders and seams brushed out',
                 'Floor mats cleaned', 'Leather cleaned and conditioned, fabric cleaned', 'Interior glass cleaned streak-free', 'Spot treatment for stains where possible', 'Basic exterior wash included'],
       good=['Families, pets and daily commuters', 'Spills, stains and lingering smells', 'A fresh start after buying a used car'],
-      time='About 2 hours',
+      time='Booking holds about 2 hours',
       faq=[('Can you remove stains and odors?', 'Many can be greatly improved. Results depend on what caused the stain or smell and how long it has been there, and we will be upfront about what to expect.'),
            ('Do you clean leather?', 'Yes, leather is cleaned and conditioned, and fabric seats are cleaned with products suited to the material.')]),
  dict(slug='full-detailing', short='Full detail', title='Full Detailing', icon='spark', tone=3,
@@ -41,11 +41,11 @@ SERVICES = [
       intro='A full detail combines a deep interior clean and a thorough exterior wash in one visit. It is the best reset for a vehicle that has not had a deep clean in a while, and a great starting point before moving to regular maintenance.',
       includes=['Hand wash, wheels, tires and exterior glass', 'Everything in our interior detail', 'Extra attention to trim, seams and hard-to-reach spots',
                 'Final inspection of the whole vehicle', 'Add-ons available, such as pet hair removal or headlight restoration'],
-      time='About 4 hours',
+      time='Booking holds about 4 hours',
       good=['First-time detail or a long-overdue one', 'Selling, trading in or returning a vehicle', 'Getting a car ready for a road trip or a season'],
       faq=[('Does a full detail include wax or paint protection?', 'No. Those are separate and priced on their own. Ask us about <a href="paint-protection.html">paint enhancement and protection</a>.'),
            ('What is the difference between a full detail and a wash?', 'A wash removes surface dirt. A detail cleans, restores and protects every surface, inside and out, and takes far more time and care.'),
-           ('How long does a full detail take?', 'Plan on about four hours. Larger or very dirty vehicles, and add-ons, can take longer.')]),
+           ('How long does a full detail take?', 'It depends on the size and condition of the vehicle and any add-ons. The online booking holds about four hours, and larger or very dirty vehicles can take longer.')]),
  dict(slug='paint-protection', short='Paint enhancement & protection', title='Paint Enhancement & Protection', icon='shield', tone=4,
       blurb='Polish away light swirls and lock in shine with sealant or ceramic protection.',
       intro='Paint takes a beating from sun, salt and washing. Polishing can reduce light swirl marks and dullness, and a protective layer on top helps keep the finish glossy and easier to clean.',
@@ -58,12 +58,12 @@ SERVICES = [
 ]
 
 TIERS = [
- dict(name='Basic Wash', slug='car-wash', tag='A clean car, done by hand, at your door.',
-      items=['Hand wash and dry', 'Wheels and tires cleaned', 'Exterior glass cleaned', 'About 1 to 2 hours']),
+ dict(name='Basic Wash', slug='car-wash', tag='A clean car, done by hand.',
+      items=['Hand wash and dry', 'Wheels and tires cleaned', 'Exterior glass cleaned', 'About 45 minutes to 2 hours']),
  dict(name='Interior + Basic Exterior', slug='interior-detailing', tag='A deep interior clean plus a basic wash outside.',
-      items=['Everything in Basic Wash', 'Thorough vacuum, seats to trunk', 'Dash, console and panels cleaned', 'Interior glass and floor mats', 'About 2 hours']),
+      items=['Everything in Basic Wash', 'Thorough vacuum, seats to trunk', 'Dash, console and panels cleaned', 'Interior glass and floor mats']),
  dict(name='Full Detail', slug='full-detailing', tag='A deep clean inside and out. No wax or paint protection.', feat='Most complete',
-      items=['Everything in the Interior package', 'Trim, seams and hard-to-reach spots', 'Final inspection', 'Wax and paint protection are separate', 'About 4 hours']),
+      items=['Everything in the Interior package', 'Trim, seams and hard-to-reach spots', 'Final inspection', 'Wax and paint protection are separate']),
 ]
 
 ADDON_NOTE = 'Add-ons run about $10 to $50 depending on the vehicle. Mention what you want when you book.'
@@ -74,9 +74,8 @@ _ADD_IC = {k: svg(k, 26, 1.8) for k in ('paw', 'leaf', 'sun', 'car', 'star', 'dr
 FAQ = [
  ('How do I book?', f'Book online, or call or text {PHONE_DISPLAY}. Tell us the vehicle and what you want done, and photos help.'),
  ('How much does it cost?', 'A basic wash starts at $35 for a sedan, an interior detail at $80 and a full detail at $100. Prices go up with vehicle size and how dirty it is. See the <a href="packages.html">packages page</a> for every size. Add-ons run about $10 to $50.'),
- ('Do you come to me?', f'Yes. We come to your home or work in {CITY} and nearby areas.'),
  ('What is the difference between a car wash and a detail?', 'A wash removes surface dirt. A detail is a thorough clean, restore and protect job, covering the paint, wheels, glass and every interior surface.'),
- ('How long does a detail take?', 'A basic wash takes about 1 to 2 hours, an interior detail about 2 hours, and a full detail about 4 hours. Larger or very dirty vehicles can take longer.'),
+ ('How long does a detail take?', 'A basic wash takes about 45 minutes to 2 hours depending on the vehicle and how dirty it is. Interior and full details take longer, and we hold a few hours when you book online.'),
  ('How often should I detail my car?', 'Many owners do a full detail once or twice a year with lighter maintenance in between. Coastal sun, salt air and pollen are hard on a finish, so a little more often can pay off here.'),
  ('Will detailing remove scratches?', 'Polishing can reduce light swirls and fine marks. Deep scratches that catch a fingernail usually need paint repair, and we will tell you what is realistic.'),
  ('Can you get out stains, pet hair and odors?', 'Many can be greatly improved. Results depend on what caused them and how long they have been there, and we are upfront about what to expect.'),
@@ -183,7 +182,7 @@ def build():
 <div class="dh-copy">
 <img class="dh-logo" src="{UP}{S['logo']}" alt="Detail Buddy Professional Auto Care logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" fetchpriority="high">
 <h1 id="hero-h">Your car, back to its best.</h1>
-<p class="sub">Car washes, interior and full detailing in {CITY}. We come to you.</p>
+<p class="sub">Car washes, interior and full detailing in {CITY}.</p>
 <div class="btnrow">
 <a class="btn btn-sun" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-white" href="contact.html#quote">Get a quote</a>
