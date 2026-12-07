@@ -1,20 +1,60 @@
 {
-  "_help": "Booking links per business. A plain link, or {default, pages} to give individual pages their own link. Leave empty to keep the Get a quote buttons, then run: python3 tools/build.py",
+  "_help": "Booking links per business. 'default' is what the general Book online buttons open: use 'book.html' to open a page that lists every service, or a plain https link. 'pages' gives a single service page its own direct link. 'services' lists the choices on book.html (minutes = job length shown to customers). Leave empty to keep the Get a quote buttons, then run: python3 tools/build.py",
   "pw": {
-    "default": "https://cal.com/luciano-9bvwdv/driveway-wash",
+    "default": "book.html",
     "pages": {
       "driveway-cleaning.html": "https://cal.com/luciano-9bvwdv/driveway-wash",
       "house-washing.html": "https://cal.com/luciano-9bvwdv/house-wash",
       "fence-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning",
       "patio-pool-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning"
-    }
+    },
+    "services": [
+      {
+        "name": "Driveway & walkway wash",
+        "minutes": 90,
+        "blurb": "Concrete driveways, walkways and sidewalks.",
+        "url": "https://cal.com/luciano-9bvwdv/driveway-wash"
+      },
+      {
+        "name": "House wash",
+        "minutes": 120,
+        "blurb": "Soft-wash and pressure washing for siding and exteriors.",
+        "url": "https://cal.com/luciano-9bvwdv/house-wash"
+      },
+      {
+        "name": "Deck, patio & fence cleaning",
+        "minutes": 120,
+        "blurb": "Decks, patios, pool decks and fences.",
+        "url": "https://cal.com/luciano-9bvwdv/deck-cleaning"
+      }
+    ]
   },
   "db": {
-    "default": "https://cal.com/luciano-9bvwdv/full-detail",
+    "default": "book.html",
     "pages": {
       "interior-detailing.html": "https://cal.com/luciano-9bvwdv/interior-detail",
       "exterior-detailing.html": "https://cal.com/luciano-9bvwdv/exterior-detail",
       "full-detailing.html": "https://cal.com/luciano-9bvwdv/full-detail"
-    }
+    },
+    "services": [
+      {
+        "name": "Interior detail",
+        "minutes": 120,
+        "blurb": "Deep interior clean: vacuum, wipe-down, windows and more.",
+        "url": "https://cal.com/luciano-9bvwdv/interior-detail"
+      },
+      {
+        "name": "Exterior detail",
+        "minutes": 120,
+        "blurb": "Hand wash, wheels and tires, and protection for the exterior.",
+        "url": "https://cal.com/luciano-9bvwdv/exterior-detail"
+      },
+      {
+        "name": "Full detail",
+        "minutes": 240,
+        "blurb": "The complete inside-and-out detail.",
+        "url": "https://cal.com/luciano-9bvwdv/full-detail"
+      }
+    ]
   }
 }

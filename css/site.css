@@ -421,3 +421,18 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 .hero.no-autoplay .hero-fb{display:block}
 .hero.no-autoplay video{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.hero-fb{display:none!important}.hero.no-autoplay video{visibility:visible}}
+
+/* booking chooser (book.html): one row per service */
+.bk-list{display:grid;gap:16px}
+.bk{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;border:2px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.bk:hover{transform:translateY(-2px);border-color:var(--btn);box-shadow:0 12px 28px rgba(6,33,79,.12);color:var(--navy)}
+.bk h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+.bk p{margin:0;color:var(--muted);font-size:16px}
+.bk-side{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.bk-time{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.bk-note{margin:26px 0 0;text-align:center;color:var(--muted)}
+@media (max-width:720px){
+  .bk{flex-direction:column;align-items:stretch;gap:16px;padding:22px 20px}
+  .bk-side{justify-content:space-between}
+  .bk-side .btn{min-width:150px}
+}

@@ -308,7 +308,40 @@ def booking_url(S, page=''):
         u = (v.get('pages', {}).get(page) or v.get('default') or '').strip()
     else:
         u = str(v).strip()
-    return u if u.startswith('https://') else ''
+    return u if (u.startswith('https://') or re.fullmatch(r'[\w-]+\.html', u)) else ''
+
+
+def _booking_services(S):
+    import json
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'booking.json')) as fh:
+            v = json.load(fh).get(S.get('key', '')) or {}
+    except (OSError, ValueError):
+        return []
+    items = v.get('services', []) if isinstance(v, dict) else []
+    return [i for i in items if str(i.get('url', '')).startswith('https://')]
+
+
+def _mins(m):
+    m = int(m)
+    if m < 60:
+        return f'{m} minutes'
+    h, r = divmod(m, 60)
+    return f'{h} hour' + ('s' if h != 1 else '') if r == 0 else f'{h + r / 60:g} hours'
+
+
+def booking_chooser(S):
+    """Body for book.html: one big row per bookable service (from booking.json 'services'). '' when none."""
+    items = _booking_services(S)
+    if not items:
+        return ''
+    rows = ''.join(
+        f'<a class="bk reveal" href="{html.escape(i["url"], quote=True)}" target="_blank" rel="noopener">'
+        f'<div class="bk-main"><h3>{html.escape(i["name"])}</h3><p>{html.escape(i.get("blurb", ""))}</p></div>'
+        f'<div class="bk-side"><span class="bk-time">About {_mins(i["minutes"])}</span><span class="btn btn-primary">Book this</span></div></a>'
+        for i in items)
+    return (f'<section class="sec"><div class="wrap narrow"><div class="bk-list">{rows}</div>'
+            f'<p class="bk-note">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
 
 
 def apply_booking(html, S, page=''):
@@ -318,7 +351,8 @@ def apply_booking(html, S, page=''):
         return html
     import re
     pat = re.compile(r'<a([^>]*?)href="(?:contact\.html)?#quote"([^>]*)>(\s*(?:<svg.*?</svg>)?\s*)Get a (?:free )?quote</a>', re.S)
-    return pat.sub(lambda m: f'<a{m.group(1)}href="{url}" target="_blank" rel="noopener"{m.group(2)}>{m.group(3)}Book online</a>', html)
+    ext = ' target="_blank" rel="noopener"' if url.startswith('https://') else ''
+    return pat.sub(lambda m: f'<a{m.group(1)}href="{url}"{ext}{m.group(2)}>{m.group(3)}Book online</a>', html)
 
 
 def assemble(S, title, desc, page, nav, services, blurb, body, schema=None, cur=None, noindex=False):

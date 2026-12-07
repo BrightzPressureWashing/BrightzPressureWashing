@@ -340,6 +340,13 @@ f'''{phero('Frequently asked questions', 'Quick answers before you book.', [('Ho
 </div></section>
 {cta('Still have a question?', 'Call or text and we will answer it.', label='Get a quote')}''', schema=faq_schema)
 
+    # ---- online booking: pick a service
+    bk = booking_chooser(S)
+    if bk:
+        page('book.html', 'Book Auto Detailing Online | Detail Buddy Myrtle Beach',
+             'Pick an auto detailing service and choose a time that works for you. Interior, exterior and full details in Myrtle Beach, SC.',
+             phero('Book online', 'Pick a service, then choose a time that works for you.', [('Home', 'index.html'), ('Book online', 'book.html')]) + bk)
+
     # ---- about
     page('about.html', 'About Detail Buddy | Auto Detailing in Myrtle Beach, SC',
          'Meet Detail Buddy, a professional auto detailing business serving Myrtle Beach, SC. Learn how we work.',

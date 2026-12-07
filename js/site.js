@@ -74,7 +74,9 @@
   // sticky call/book bar: tuck it away while the page's own call/book buttons are on screen, so they never overlap
   var bar = document.querySelector('.sticky');
   var rows = document.querySelectorAll('.btnrow');
-  if (bar && rows.length && 'IntersectionObserver' in window) {
+  if (bar && document.querySelector('.bk-list')) {
+    // booking chooser page: the services are the buttons, so leave the bar tucked away
+  } else if (bar && rows.length && 'IntersectionObserver' in window) {
     var seen = new Set();
     var sio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
