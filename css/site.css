@@ -410,3 +410,12 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
   45%{left:100%;opacity:1}
   47%,100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.bg-dirty,.wash-line{animation:none;display:none}}
+
+/* pressure washing hero: when the phone blocks video autoplay (Low Power Mode), wash the driveway clean with CSS instead */
+.hero-fb{position:absolute;inset:0;display:none;overflow:hidden}
+.hero-fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-fb .fb-dirty{animation:dirty-wipe 8s cubic-bezier(.45,.05,.35,1) infinite}
+.hero-fb .wash-line{z-index:1;animation-duration:8s}
+.hero.no-autoplay .hero-fb{display:block}
+.hero.no-autoplay video{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.hero-fb{display:none!important}.hero.no-autoplay video{visibility:visible}}

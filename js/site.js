@@ -19,7 +19,16 @@
   if (v && rm) { v.removeAttribute('autoplay'); v.pause(); }
   else if (v) {
     v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
-    var kick = function () { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var hero = v.closest('.hero');
+    var fb = function (on) { if (hero) hero.classList.toggle('no-autoplay', on); };
+    var kick = function () {
+      if (!v.paused) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { fb(true); });
+    };
+    v.addEventListener('playing', function () { fb(false); });
+    // autoplay blocked (video loaded but still paused): fall back to the CSS wash animation
+    setTimeout(function () { if (v.paused) fb(true); }, 1200);
     kick();
     v.addEventListener('canplay', kick);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });

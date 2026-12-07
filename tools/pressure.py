@@ -109,6 +109,7 @@ def build():
     # ---- home
     home = f'''<section class="hero" aria-labelledby="hero-h" style="background-image:url('{UP}media/hero-driveway-pressure-wash-poster.webp')">
 <video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="{UP}media/hero-driveway-pressure-wash-poster.webp"><source src="{UP}media/hero-driveway-pressure-wash-loop.mp4" type="video/mp4"></video>
+<div class="hero-fb" aria-hidden="true"><img class="fb-clean" src="{UP}media/hero-pw-clean.webp" alt="" decoding="async"><img class="fb-dirty" src="{UP}media/hero-pw-dirty.webp" alt="" decoding="async"><span class="wash-line"></span></div>
 <div class="wrap">
 <span class="pill">{CITY}</span>
 <h1 id="hero-h">Make it bright again.</h1>
