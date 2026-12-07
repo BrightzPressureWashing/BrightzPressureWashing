@@ -326,11 +326,11 @@ details.faq .a{padding:0 24px 22px;color:var(--muted);max-width:68ch}
 .choice.pw{background:linear-gradient(160deg,#0C7BF0 0%,#0652B2 58%,#052D6B 100%)}
 .choice.db{background:linear-gradient(160deg,#1C3F82 0%,#0A1B40 60%,#050F26 100%)}
 .choice::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;left:50%;top:-60px;transform:translateX(-50%);border-radius:50%;pointer-events:none}
-.choice.pw::before{background:radial-gradient(circle,rgba(253,188,23,.42),rgba(253,188,23,0) 64%)}
-.choice.db::before{background:radial-gradient(circle,rgba(105,198,245,.34),rgba(105,198,245,0) 64%)}
+.choice.pw::before{background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 62%)}
+.choice.db::before{background:radial-gradient(circle,rgba(105,198,245,.26),rgba(105,198,245,0) 62%)}
 .c-kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:6px 16px;border-radius:999px}
 .c-logo{display:flex;align-items:center;justify-content:center;width:100%;height:210px;margin:16px 0 12px}
-.c-logo img{display:block;width:auto;height:auto;max-width:78%;max-height:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.c-logo img{display:block;width:auto;height:auto;max-width:78%;max-height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .choice:hover .c-logo img{transform:translateY(-5px) scale(1.04)}
 .c-name{font-size:clamp(26px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .c-sub{margin-top:8px;color:#DCE6F4;font-size:17px}
