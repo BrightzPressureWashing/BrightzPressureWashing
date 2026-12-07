@@ -499,3 +499,5 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 .bkb-more{display:block;margin:14px auto 0;border:0;background:none;color:var(--navy);text-decoration:underline;font-weight:700;font-size:15px}
 .bkb-warn{margin:12px 0 0;color:var(--navy)}
 @media (min-width:721px){.bkb-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.bkb-tips{margin:14px 0 0;padding:12px 14px 12px 30px;background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;font-size:14px;color:var(--navy);display:grid;gap:6px}

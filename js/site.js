@@ -109,7 +109,14 @@
         if (cfg.notes_prompt) lines.push('', cfg.notes_prompt);
         return lines.join('\n');
       }
-      function link() { var t = totals(); return cfg.url + '?duration=' + t.booked + '&notes=' + encodeURIComponent(notes()); }
+      function link() {
+        var t = totals(), u = cfg.url + '?duration=' + t.booked + '&notes=' + encodeURIComponent(notes());
+        if (cfg.vehicle_field && items.length > 1) {
+          var v = items.map(function (it, i) { return U + ' ' + (i + 1) + ': [year make model]'; }).join(' / ');
+          u += '&' + cfg.vehicle_field + '=' + encodeURIComponent(v);
+        }
+        return u;
+      }
       function complete() {
         if (cur.svc == null) return false;
         if (cfg.first) { if (cur.first == null) return false; }
@@ -172,7 +179,12 @@
         var t = totals(), h = '<div class="bkb-done"><dl class="bkb-tot">';
         h += '<div><dt>Estimated price</dt><dd>' + (t.price ? 'Starting at ' + money(t.price) : '') + (t.price && t.quote ? ' + ' : '') + (t.quote ? 'quoted items' : '') + '</dd></div>';
         h += '<div><dt>Time we will reserve</dt><dd>' + (t.tooLong ? 'More than a day' : dur(t.booked)) + '</dd></div></dl>';
-        h += '<label class="bkb-lbl" for="bkb-extras">' + esc(cfg.extras_label || 'Anything else?') + '</label><textarea id="bkb-extras" rows="2" placeholder="' + esc(cfg.extras_hint || '') + '">' + esc(extras) + '</textarea>';
+        h += '<label class="bkb-lbl" for="bkb-extras">' + esc(cfg.extras_label || 'Anything else?') + '</label><textarea id="bkb-extras" rows="3" placeholder="' + esc(cfg.extras_hint || '') + '">' + esc(extras) + '</textarea>';
+        if (!t.tooLong) {
+          h += '<ul class="bkb-tips"><li>On the next page, <b>keep the length at ' + dur(t.booked) + '</b>. It is set from the choices you made here.</li>';
+          if (cfg.vehicle_field) h += '<li>' + (items.length > 1 ? '<b>List all ' + items.length + ' vehicles</b> (year, make, model) in the Vehicle box.' : 'Enter the vehicle\'s year, make and model.') + '</li>';
+          h += '</ul>';
+        }
         if (t.tooLong) h += '<p class="bkb-warn">That is a lot of work for one visit. Please call or text <a href="tel:' + esc(cfg.tel) + '">' + esc(cfg.phone) + '</a> and we will set it up.</p>';
         else h += '<a class="btn btn-primary bkb-go" id="bkb-go" href="' + esc(link()) + '" target="_blank" rel="noopener">Choose a day and time</a>';
         h += '<button type="button" class="bkb-more" data-act="yes">+ Add another ' + esc(unit) + '</button></div>';

@@ -286,7 +286,8 @@
             }
           ]
         }
-      ]
+      ],
+      "vehicle_field": "vehicle"
     }
   }
 }
