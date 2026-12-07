@@ -52,6 +52,7 @@ FAQ = [
   'Most hard outdoor surfaces: concrete driveways and sidewalks, pavers, patios, pool decks, siding, fences and decks. Some surfaces, like old paint, soft wood or delicate trim, need lower pressure or a gentler method.'),
  ('Can pressure washing damage my siding or wood?',
   'It can if the pressure or technique is wrong. That is why different surfaces get different approaches, from concrete to siding to wood.'),
+ ('How do I pay?', 'You pay after the job. Nothing is charged when you book online, and the price is confirmed before we start.'),
  ('How do I get a quote?',
   f'Call or text {PHONE_DISPLAY}, or use the quote form. Tell us what you want cleaned and roughly how big it is, and photos help.'),
  ('Do you offer free quotes?',

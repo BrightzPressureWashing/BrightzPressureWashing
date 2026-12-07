@@ -342,7 +342,8 @@ def booking_chooser(S):
         f'<div class="bk-side"><span class="bk-time">{html.escape(i["time"]) if i.get("time") else "About " + _mins(i["minutes"])}</span><span class="btn btn-primary">Book this</span></div></a>'
         for i in items)
     return (f'<section class="sec"><div class="wrap narrow"><div class="bk-list">{rows}</div>'
-            f'<p class="bk-note">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
+            f'<p class="bk-note"><b>Nothing is charged when you book.</b> You pay after the job, and we confirm the final price before we start.</p>'
+            f'<p class="bk-note" style="margin-top:10px">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
 
 
 def price_table(rows, note='', title='Pricing'):

@@ -73,6 +73,7 @@ _ADD_IC = {k: svg(k, 26, 1.8) for k in ('paw', 'leaf', 'sun', 'car', 'star', 'dr
 
 FAQ = [
  ('How do I book?', f'Book online, or call or text {PHONE_DISPLAY}. Tell us the vehicle and what you want done, and photos help.'),
+ ('How do I pay?', 'You pay after the job. Nothing is charged when you book online, and we confirm the final price before we start.'),
  ('How much does it cost?', 'A basic wash starts at $35 for a sedan, an interior detail at $80 and a full detail at $100. Prices go up with vehicle size and how dirty it is. See the <a href="packages.html">packages page</a> for every size. Add-ons run about $10 to $50.'),
  ('What is the difference between a car wash and a detail?', 'A wash removes surface dirt. A detail is a thorough clean, restore and protect job, covering the paint, wheels, glass and every interior surface.'),
  ('How long does a detail take?', 'A basic wash takes about 45 minutes to 2 hours depending on the vehicle and how dirty it is. Interior and full details take longer, and we hold a few hours when you book online.'),
