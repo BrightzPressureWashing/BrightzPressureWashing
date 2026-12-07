@@ -423,18 +423,27 @@ h1 .ph,h2 .ph,h3 .ph{font-size:14px;vertical-align:middle;margin-left:6px;letter
 @media (prefers-reduced-motion:reduce){.hero-fb{display:none!important}.hero.no-autoplay video{visibility:visible}}
 
 /* booking chooser (book.html): one row per service */
-.bk-list{display:grid;gap:16px}
+.bk-list{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .bk{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;border:2px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
 .bk:hover{transform:translateY(-2px);border-color:var(--btn);box-shadow:0 12px 28px rgba(6,33,79,.12);color:var(--navy)}
 .bk h3{margin:0 0 4px;font-size:22px;line-height:1.2}
 .bk p{margin:0;color:var(--muted);font-size:16px}
 .bk-side{display:flex;align-items:center;gap:16px;flex-shrink:0}
 .bk-time{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
-.bk-price{margin:6px 0 0;font-weight:700;color:var(--navy);font-size:15px}
+.bk-main{flex:1;min-width:0}
+.bk .bk-desc{font-size:15px;line-height:1.45}
+.bk .bk-from{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.bk-prices{list-style:none;margin:0;padding:0;max-width:340px}
+.bk-prices li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bk-prices li:last-child{border-bottom:0}
+.bk-prices b{color:var(--navy)}
 .bk-note{margin:26px 0 0;text-align:center;color:var(--muted)}
 @media (max-width:720px){
   .bk{flex-direction:column;align-items:stretch;gap:16px;padding:22px 20px}
   .bk-side{justify-content:space-between}
+  .bk-prices{max-width:none}
+  .bk-time{white-space:normal;line-height:1.3}
+  .bk-side .btn{min-width:130px;flex-shrink:0}
   .bk-side .btn{min-width:150px}
 }
 
