@@ -1,5 +1,20 @@
 {
-  "_help": "Paste each business's Cal.com booking link between the quotes (e.g. https://cal.com/yourname/full-detail). Leave empty to keep the current Get a quote buttons. Then run: python3 tools/build.py",
-  "pw": "",
-  "db": ""
+  "_help": "Booking links per business. A plain link, or {default, pages} to give individual pages their own link. Leave empty to keep the Get a quote buttons, then run: python3 tools/build.py",
+  "pw": {
+    "default": "https://cal.com/luciano-9bvwdv/driveway-wash",
+    "pages": {
+      "driveway-cleaning.html": "https://cal.com/luciano-9bvwdv/driveway-wash",
+      "house-washing.html": "https://cal.com/luciano-9bvwdv/house-wash",
+      "fence-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning",
+      "patio-pool-deck-cleaning.html": "https://cal.com/luciano-9bvwdv/deck-cleaning"
+    }
+  },
+  "db": {
+    "default": "https://cal.com/luciano-9bvwdv/full-detail",
+    "pages": {
+      "interior-detailing.html": "https://cal.com/luciano-9bvwdv/interior-detail",
+      "exterior-detailing.html": "https://cal.com/luciano-9bvwdv/exterior-detail",
+      "full-detailing.html": "https://cal.com/luciano-9bvwdv/full-detail"
+    }
+  }
 }
