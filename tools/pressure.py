@@ -44,7 +44,7 @@ HOUSE_BUNDLES = 'Bundles ("the works") add gutter cleaning, roof wash, awning cl
 def house_price(s):
     if s['slug'] != 'house-washing':
         return ''
-    return price_table(HOUSE_PRICES, 'Starting prices by home type. ' + HOUSE_BUNDLES + ' Final pricing is confirmed before we start. Other services are quoted individually, so call or text.', 'House wash pricing')
+    return price_table(HOUSE_PRICES, 'Starting prices by home type, and open to discussion depending on the home. ' + HOUSE_BUNDLES + ' Final pricing is confirmed before we start. Other services are quoted individually, so call or text.', 'House wash pricing')
 
 
 FAQ = [

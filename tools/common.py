@@ -14,7 +14,7 @@ import html, json, os, re
 CITY = 'Myrtle Beach, SC'
 PHONE_DISPLAY = '(850) 582-5861'
 PHONE_TEL = '+18505825861'
-EMAIL = None          # e.g. 'hello@yourdomain.com' once confirmed
+EMAIL = 'Gonzaloposas3@gmail.com'
 FORM_ENDPOINT = ''    # e.g. a Formspree/Basin URL. Empty = the form opens a text message instead.
 DESIGN_SAMPLE = True  # shows "Design sample" in the footer; set False at launch
 
