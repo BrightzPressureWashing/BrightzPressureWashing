@@ -13,9 +13,20 @@
     });
   }
 
-  // hero video: respect reduced motion
+  // hero video: respect reduced motion. Otherwise make sure it plays: some phones (iPhone Low Power
+  // Mode, data saver) block autoplay, so retry on load and on the first touch or scroll.
   var v = document.querySelector('.hero video');
   if (v && rm) { v.removeAttribute('autoplay'); v.pause(); }
+  else if (v) {
+    v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+    var kick = function () { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    kick();
+    v.addEventListener('canplay', kick);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+    ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, kick, { passive: true, once: true });
+    });
+  }
 
   // before/after sliders
   document.querySelectorAll('.ba').forEach(function (box) {
