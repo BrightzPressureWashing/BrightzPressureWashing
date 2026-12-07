@@ -18,8 +18,9 @@
       {
         "name": "House wash",
         "minutes": 120,
-        "blurb": "Soft-wash and pressure washing for siding and exteriors.",
-        "url": "https://cal.com/luciano-9bvwdv/house-wash"
+        "blurb": "Soft-wash and pressure washing for siding. Gutters, roof wash and other extras can be bundled ($145 to $500).",
+        "url": "https://cal.com/luciano-9bvwdv/house-wash",
+        "price": "From $75 single/double wide, $125 modular, $145 mid-size, $225 two-story"
       },
       {
         "name": "Deck, patio & fence cleaning",
@@ -33,26 +34,30 @@
     "default": "book.html",
     "pages": {
       "interior-detailing.html": "https://cal.com/luciano-9bvwdv/interior-detail",
-      "exterior-detailing.html": "https://cal.com/luciano-9bvwdv/exterior-detail",
-      "full-detailing.html": "https://cal.com/luciano-9bvwdv/full-detail"
+      "full-detailing.html": "https://cal.com/luciano-9bvwdv/full-detail",
+      "car-wash.html": "https://cal.com/luciano-9bvwdv/basic-wash"
     },
     "services": [
       {
-        "name": "Interior detail",
-        "minutes": 120,
-        "blurb": "Deep interior clean: vacuum, wipe-down, windows and more.",
-        "url": "https://cal.com/luciano-9bvwdv/interior-detail"
+        "name": "Basic car wash",
+        "minutes": 60,
+        "time": "About 1 to 2 hours",
+        "price": "From $35 sedan, $45 mid-size SUV, $55 large SUV, $70 extra-large",
+        "blurb": "Hand wash, wheels, tires and glass. Pick 1, 1.5 or 2 hours when you book.",
+        "url": "https://cal.com/luciano-9bvwdv/basic-wash"
       },
       {
-        "name": "Exterior detail",
+        "name": "Interior detail + basic exterior",
         "minutes": 120,
-        "blurb": "Hand wash, wheels and tires, and protection for the exterior.",
-        "url": "https://cal.com/luciano-9bvwdv/exterior-detail"
+        "price": "From $80 sedan, $95 mid-size SUV, $105 large SUV, $115 extra-large",
+        "blurb": "Deep interior clean: vacuum, wipe-down, windows and more, plus a basic wash outside.",
+        "url": "https://cal.com/luciano-9bvwdv/interior-detail"
       },
       {
         "name": "Full detail",
         "minutes": 240,
-        "blurb": "The complete inside-and-out detail.",
+        "price": "From $100 sedan, $125 mid-size SUV, $145 large SUV, $165 extra-large",
+        "blurb": "The complete inside-and-out detail. Wax and paint protection are separate.",
         "url": "https://cal.com/luciano-9bvwdv/full-detail"
       }
     ]

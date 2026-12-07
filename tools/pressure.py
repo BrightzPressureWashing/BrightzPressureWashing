@@ -37,6 +37,16 @@ SERVICES = [
       note='Wood and composite fences, decks, railings and steps'),
 ]
 
+HOUSE_PRICES = [('Single or double wide, with porch', '$75'), ('Modular home', '$125'), ('Mid-size house', '$145'), ('Two-story house', '$225')]
+HOUSE_BUNDLES = 'Bundles ("the works") add gutter cleaning, roof wash, awning cleaning and raking leaves, and run $145 to $500 depending on the size of the home.'
+
+
+def house_price(s):
+    if s['slug'] != 'house-washing':
+        return ''
+    return price_table(HOUSE_PRICES, 'Starting prices by home type. ' + HOUSE_BUNDLES + ' Final pricing is confirmed before we start. Other services are quoted individually, so call or text.', 'House wash pricing')
+
+
 FAQ = [
  ('What can be pressure washed?',
   'Most hard outdoor surfaces: concrete driveways and sidewalks, pavers, patios, pool decks, siding, fences and decks. Some surfaces, like old paint, soft wood or delicate trim, need lower pressure or a gentler method.'),
@@ -47,7 +57,7 @@ FAQ = [
  ('Do you offer free quotes?',
   f'Yes. Call or text {PHONE_DISPLAY} or send the quote form and we will get back to you with a free quote.'),
  ('How long does a job take?',
-  'It depends on the size and condition of the surface. A small walkway and a whole house are very different jobs, so we give you an idea when we quote.'),
+  'It depends on the size and condition of the surface. A small walkway and a whole house are very different jobs, so we give you an idea when we quote. House washes start at $75 for a single or double wide and go up with the size of the home.'),
  ('How often should I have my home or driveway washed?',
   'Homes in humid coastal areas tend to grow algae and mildew faster than drier places, so many homeowners wash once a year.'),
  ('What areas do you serve?', f'We are based in {CITY} and serve nearby areas. See the <a href="service-area.html">service area page</a>.'),
@@ -195,6 +205,7 @@ f'''{phero(f"{s['title']} in Myrtle Beach", s['blurb'], [('Home', 'index.html'),
 <h3 style="margin-top:28px">What we take care of</h3>
 <ul class="checks">{''.join(f'<li>{IC["check"]}<span>{p}</span></li>' for p in s['problems'])}</ul>
 <p style="margin-top:20px;color:var(--muted)"><b style="color:var(--navy)">Common surfaces:</b> {s['note']}</p>
+{house_price(s)}
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
 <div class="reveal"><div class="card"><img class="cmp" src="{UP}media/{s['img']}" alt="{esc(s['alt'])}" width="960" height="720"><p class="cap">Left: before. Right: after. <span class="tag">Sample image</span></p></div></div>
 </div></div></section>

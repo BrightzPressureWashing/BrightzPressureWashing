@@ -337,11 +337,19 @@ def booking_chooser(S):
         return ''
     rows = ''.join(
         f'<a class="bk reveal" href="{html.escape(i["url"], quote=True)}" target="_blank" rel="noopener">'
-        f'<div class="bk-main"><h3>{html.escape(i["name"])}</h3><p>{html.escape(i.get("blurb", ""))}</p></div>'
-        f'<div class="bk-side"><span class="bk-time">About {_mins(i["minutes"])}</span><span class="btn btn-primary">Book this</span></div></a>'
+        f'<div class="bk-main"><h3>{html.escape(i["name"])}</h3><p>{html.escape(i.get("blurb", ""))}</p>'
+        + (f'<p class="bk-price">{html.escape(i["price"])}</p>' if i.get('price') else '') + '</div>'
+        f'<div class="bk-side"><span class="bk-time">{html.escape(i["time"]) if i.get("time") else "About " + _mins(i["minutes"])}</span><span class="btn btn-primary">Book this</span></div></a>'
         for i in items)
     return (f'<section class="sec"><div class="wrap narrow"><div class="bk-list">{rows}</div>'
             f'<p class="bk-note">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
+
+
+def price_table(rows, note='', title='Pricing'):
+    """Small price list card. rows = [(label, price)]. Used on service pages and the packages page."""
+    r = ''.join(f'<li><span>{html.escape(a)}</span><b>{html.escape(b)}</b></li>' for a, b in rows)
+    n = f'<p class="fine">{note}</p>' if note else ''
+    return f'<div class="card pad pricebox reveal"><h3>{html.escape(title)}</h3><ul class="pt">{r}</ul>{n}</div>'
 
 
 def apply_booking(html, S, page=''):
