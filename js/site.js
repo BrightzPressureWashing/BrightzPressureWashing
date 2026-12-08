@@ -104,6 +104,7 @@
           return U + ' ' + (i + 1) + ': ' + labelOf(it) + (o.price == null ? ' (quote)' : ' (starting at ' + money(o.price) + ')');
         });
         var t = totals();
+        lines.push('Appointment length: keep it at ' + dur(t.booked));
         if (t.price || t.quote) lines.push('Estimate: ' + (t.price ? 'starting at ' + money(t.price) : '') + (t.price && t.quote ? ' plus ' : '') + (t.quote ? 'items to be quoted' : ''));
         if (extras.trim()) lines.push('Extras: ' + extras.trim());
         if (cfg.notes_prompt) lines.push('', cfg.notes_prompt);
