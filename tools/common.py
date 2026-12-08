@@ -15,6 +15,8 @@ CITY = 'Myrtle Beach, SC'
 PHONE_DISPLAY = '(850) 582-5861'
 PHONE_TEL = '+18505825861'
 EMAIL = 'Gonzaloposas3@gmail.com'
+MADE_BY = ('<p class="madeby">Website created by Luciano Alfano. Want an affordable website like this? '
+           '<a href="https://nextdaydigital.org/card/" target="_blank" rel="noopener">Contact me</a>.</p>')
 FORM_ENDPOINT = ''    # e.g. a Formspree/Basin URL. Empty = the form opens a text message instead.
 DESIGN_SAMPLE = True  # shows "Design sample" in the footer; set False at launch
 
@@ -215,6 +217,7 @@ def footer(S, nav, services, blurb, quote_href='contact.html#quote'):
 </ul></div>
 </div>
 <div class="bottom"><span>&copy; {S['full']}.{sample}</span>{('<span class="credits">' + S['credits'] + '</span>') if S.get('credits') else ''}</div>
+{MADE_BY}
 </div>
 </footer>
 <div class="sticky" role="region" aria-label="Quick contact">

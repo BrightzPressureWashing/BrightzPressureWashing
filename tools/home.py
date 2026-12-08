@@ -49,6 +49,7 @@ def duo_footer(sticky_href='#quote', sticky=True):
 </ul></div>
 </div>
 <div class="bottom"><span>&copy; Brightz &amp; Detail Buddy.{sample}</span></div>
+{MADE_BY}
 </div>
 </footer>
 {stick}
