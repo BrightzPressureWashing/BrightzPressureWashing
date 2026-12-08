@@ -182,7 +182,7 @@
         h += '<div><dt>Time we will reserve</dt><dd>' + (t.tooLong ? 'More than a day' : dur(t.booked)) + '</dd></div></dl>';
         h += '<label class="bkb-lbl" for="bkb-extras">' + esc(cfg.extras_label || 'Anything else?') + '</label>' + (cfg.extras_hint ? '<p class="bkb-hint">' + esc(cfg.extras_hint) + '</p>' : '') + '<textarea id="bkb-extras" rows="3" placeholder="Type here">' + esc(extras) + '</textarea>';
         if (!t.tooLong) {
-          h += '<ul class="bkb-tips"><li>On the next page, <b>keep the length at ' + dur(t.booked) + '</b>. It is set from the choices you made here.</li>';
+          h += '<ul class="bkb-tips"><li>On the next page, <b>keep the appointment duration at ' + dur(t.booked) + '</b>. It is set from the choices you made here.</li>';
           if (cfg.vehicle_field) h += '<li>' + (items.length > 1 ? '<b>List all ' + items.length + ' vehicles</b> (year, make, model) in the Vehicle box.' : 'Enter the vehicle\'s year, make and model.') + '</li>';
           h += '</ul>';
         }
