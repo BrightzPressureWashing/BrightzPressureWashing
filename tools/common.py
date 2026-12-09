@@ -20,6 +20,11 @@ MADE_BY = ('<p class="madeby">Website created by Luciano Alfano. Want an afforda
 FORM_ENDPOINT = ''    # e.g. a Formspree/Basin URL. Empty = the form opens a text message instead.
 DESIGN_SAMPLE = True  # shows "Design sample" in the footer; set False at launch
 
+SLOGAN = 'We clean it like we mean it'
+PRICE_NOTE = 'Prices shown are starting prices. The final price goes up with the level of dirt and grime, and we confirm it before we start.'
+HOURS_HTML = ('Mon to Wed, 9 am to 7 pm, whenever you book. Thu to Sat by appointment (call or text). Closed Sunday.')
+AREA_NOTE = ('Based in Socastee and working mainly across Horry County. For jobs of $500 or more we will travel up to about 100 miles.')
+
 AREAS = ['Myrtle Beach', 'Surfside Beach', 'Garden City', 'Murrells Inlet', 'Socastee',
          'Carolina Forest', 'Conway', 'North Myrtle Beach', 'Little River', 'Pawleys Island']
 
@@ -357,7 +362,7 @@ def booking_chooser(S):
     else:
         body = f'<div class="bk-list">{rows}</div>'
     return (f'<section class="sec"><div class="wrap narrow">{body}'
-            f'<p class="bk-note"><b>Nothing is charged when you book.</b> You pay after the job, and we confirm the final price before we start.</p>'
+            f'<p class="bk-note"><b>Nothing is charged when you book.</b> You pay after the job. Prices shown are starting prices and go up with the level of dirt and grime. We confirm the final price before we start.</p>'
             f'<p class="bk-note" style="margin-top:10px">Not sure which one you need? Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we will help.</p></div></section>\n')
 
 

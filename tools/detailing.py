@@ -11,7 +11,7 @@ UP = S['up']
 
 SIZES = ['Sedan', 'Mid-size SUV', 'Large SUV', 'Extra-large']
 PRICES = {'car-wash': [35, 45, 55, 70], 'interior-detailing': [80, 95, 105, 115], 'full-detailing': [100, 125, 145, 165]}
-SIZE_NOTE = 'Starting prices by vehicle size. Final price depends on how dirty the vehicle is, and we confirm it before we start.'
+SIZE_NOTE = 'Starting prices by vehicle size. The price goes up with how dirty the vehicle is, and we confirm it before we start.'
 
 
 def price_rows(slug):
@@ -400,7 +400,8 @@ f'''{phero('Get your quote', 'Call, text or send the form. We will get back to y
 <ul class="checks" style="margin-top:28px">
 <li>{IC['phone']}<span><b style="color:var(--navy)">Phone / text:</b> <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span></li>
 {('<li>' + IC['msg'] + '<span><b style="color:var(--navy)">Email:</b> ' + mail_line + '</span></li>') if EMAIL else ''}
-<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> {CITY} and nearby</span></li>
+<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> Horry County and nearby (Socastee based)</span></li>
+<li>{IC['clock'] if 'clock' in IC else IC['pin']}<span><b style="color:var(--navy)">Hours:</b> {HOURS_HTML}</span></li>
 </ul>
 <h3 style="margin-top:32px">Helpful to include</h3>
 <ul class="checks"><li>{IC['check']}<span>Year, make and model</span></li><li>{IC['check']}<span>What you would like done, or what is bothering you</span></li><li>{IC['check']}<span>A few photos, texted to {PHONE_DISPLAY}</span></li></ul></div>

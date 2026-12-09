@@ -120,6 +120,7 @@ def build():
 <section class="sec dark" id="area" aria-labelledby="area-h"><div class="wrap">
 <div class="head reveal" style="margin-bottom:28px"><div><p class="eyebrow">Service area</p><h2 id="area-h">Serving Myrtle Beach and nearby areas</h2></div></div>
 <div class="chips reveal">{chips(AREAS, ' style="color:var(--navy)"')}</div>
+<p class="reveal" style="margin-top:22px;color:#C9D6E6">{AREA_NOTE}</p>
 </div></section>
 
 <section class="sec alt" id="quote" aria-labelledby="quote-h"><div class="wrap">

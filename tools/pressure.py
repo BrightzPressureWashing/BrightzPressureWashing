@@ -42,9 +42,14 @@ HOUSE_BUNDLES = 'Bundles ("the works") add gutter cleaning, roof wash, awning cl
 
 
 def house_price(s):
+    if s['slug'] == 'driveway-cleaning':
+        return ('<div class="card pad pricebox reveal"><h3>How pricing works</h3>'
+                '<p class="fine">Driveway and walkway prices depend on the size of the area and how soiled it is. '
+                'Heavily soiled concrete, oil or stubborn buildup may need a hot water wash or a degreaser treatment, which raises the price. '
+                'Call or text a photo for a quote, and we confirm the final price before we start.</p></div>')
     if s['slug'] != 'house-washing':
         return ''
-    return price_table(HOUSE_PRICES, 'Starting prices by home type, and open to discussion depending on the home. ' + HOUSE_BUNDLES + ' Final pricing is confirmed before we start. Other services are quoted individually, so call or text.', 'House wash pricing')
+    return price_table(HOUSE_PRICES, 'Starting prices by home type, and open to discussion depending on the home. The price goes up with the level of dirt and grime. ' + HOUSE_BUNDLES + ' Final pricing is confirmed before we start. Other services are quoted individually, so call or text.', 'House wash pricing')
 
 
 FAQ = [
@@ -124,7 +129,7 @@ def build():
 <div class="wrap">
 <span class="pill">{CITY}</span>
 <h1 id="hero-h">Make it bright again.</h1>
-<p class="sub">Pressure washing in Myrtle Beach.</p>
+<p class="sub">Pressure washing in Myrtle Beach. {SLOGAN}.</p>
 <div class="btnrow">
 <a class="btn btn-sun" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-white" href="contact.html#quote">Get a free quote</a>
@@ -239,7 +244,7 @@ f'''{phero('Serving Myrtle Beach and nearby areas', 'Not sure we cover your neig
 <section class="sec"><div class="wrap narrow">
 <div class="head reveal"><div><p class="eyebrow">Where we work</p><h2>Areas we serve</h2></div></div>
 <div class="chips reveal">{chips(AREAS)}</div>
-<p class="lead reveal" style="margin-top:28px">Based in {CITY}. If your area is not listed, call or text {PHONE_DISPLAY} and we will let you know.</p>
+<p class="lead reveal" style="margin-top:28px">{AREA_NOTE} If your area is not listed, call or text {PHONE_DISPLAY} and we will let you know.</p>
 <div class="btnrow reveal" style="margin-top:24px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div>
 </div></section>
 <section class="sec alt"><div class="wrap">
@@ -273,7 +278,8 @@ f'''{phero('About Brightz', f'A pressure washing business serving {CITY}.', [('H
 <section class="sec"><div class="wrap"><div class="split">
 <div class="reveal"><p class="eyebrow">About us</p><h2>Pressure washing, done right</h2>
 <p class="lead">Brightz is a pressure washing business serving {CITY} and nearby areas. We clean driveways, patios, pool decks, siding, fences and decks, so your home looks bright again.</p>
-<p class="lead">Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
+<p class="lead"><b>{SLOGAN}.</b> Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
+<p class="lead">Need landscaping or painting too? Ask about bundling it with your wash.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
 <div class="reveal card pad logo-card"><img src="{UP}{S['logo']}" alt="{NAME} logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" loading="lazy"></div>
 </div></div></section>
@@ -295,7 +301,8 @@ f'''{phero('Get your free quote', 'Call, text or send the form. We will get back
 <ul class="checks" style="margin-top:28px">
 <li>{IC['phone']}<span><b style="color:var(--navy)">Phone / text:</b> <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span></li>
 {('<li>' + IC['msg'] + '<span><b style="color:var(--navy)">Email:</b> ' + mail_line + '</span></li>') if EMAIL else ''}
-<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> {CITY} and nearby</span></li>
+<li>{IC['pin']}<span><b style="color:var(--navy)">Area:</b> Horry County and nearby (Socastee based)</span></li>
+<li>{IC['clock'] if 'clock' in IC else IC['pin']}<span><b style="color:var(--navy)">Hours:</b> {HOURS_HTML}</span></li>
 </ul>
 <p class="fine" style="margin-top:20px">Tip: photos of the area you want cleaned help us quote faster. Text them to {PHONE_DISPLAY}.</p></div>
 <div class="reveal">{form()}</div>
