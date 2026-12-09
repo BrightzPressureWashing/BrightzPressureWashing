@@ -22,7 +22,7 @@ DESIGN_SAMPLE = True  # shows "Design sample" in the footer; set False at launch
 
 SLOGAN = 'We clean it like we mean it'
 PRICE_NOTE = 'Prices shown are starting prices. The final price goes up with the level of dirt and grime, and we confirm it before we start.'
-HOURS_HTML = ('Mon to Wed, 9 am to 7 pm, whenever you book. Thu to Sat by appointment (call or text). Closed Sunday.')
+HOURS_HTML = ('Monday to Saturday, 9 am to 7 pm, whenever you book. Closed Sunday.')
 AREA_NOTE = ('Based in Socastee and working mainly across Horry County. For jobs of $500 or more we will travel up to about 100 miles.')
 
 AREAS = ['Myrtle Beach', 'Surfside Beach', 'Garden City', 'Murrells Inlet', 'Socastee',
