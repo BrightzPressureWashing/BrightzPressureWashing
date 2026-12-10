@@ -129,7 +129,8 @@ def build():
 <div class="wrap">
 <span class="pill">{CITY}</span>
 <h1 id="hero-h">Make it bright again.</h1>
-<p class="sub">Pressure washing in Myrtle Beach. {SLOGAN}.</p>
+<p class="sub">Pressure washing in Myrtle Beach.</p>
+{SLOGAN_HTML}
 <div class="btnrow">
 <a class="btn btn-sun" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-white" href="contact.html#quote">Get a free quote</a>
@@ -278,7 +279,8 @@ f'''{phero('About Brightz', f'A pressure washing business serving {CITY}.', [('H
 <section class="sec"><div class="wrap"><div class="split">
 <div class="reveal"><p class="eyebrow">About us</p><h2>Pressure washing, done right</h2>
 <p class="lead">Brightz is a pressure washing business serving {CITY} and nearby areas. We clean driveways, patios, pool decks, siding, fences and decks, so your home looks bright again.</p>
-<p class="lead"><b>{SLOGAN}.</b> Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
+<div class="slogan on-light">{SLOGAN_HTML}</div>
+<p class="lead">Call or text {PHONE_DISPLAY} and tell us what needs a wash. We will get back to you with a free quote.</p>
 <p class="lead">Need landscaping or painting too? Ask about bundling it with your wash.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a free quote</a></div></div>
 <div class="reveal card pad logo-card"><img src="{UP}{S['logo']}" alt="{NAME} logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" loading="lazy"></div>

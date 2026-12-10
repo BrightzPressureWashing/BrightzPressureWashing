@@ -21,6 +21,7 @@ FORM_ENDPOINT = ''    # e.g. a Formspree/Basin URL. Empty = the form opens a tex
 DESIGN_SAMPLE = True  # shows "Design sample" in the footer; set False at launch
 
 SLOGAN = 'We clean it like we mean it'
+SLOGAN_HTML = '<p class="slogan"><span>We clean it like we</span> <em>mean it</em></p>'
 PRICE_NOTE = 'Prices shown are starting prices. The final price goes up with the level of dirt and grime, and we confirm it before we start.'
 HOURS_HTML = ('Monday to Saturday, 9 am to 7 pm, whenever you book. Closed Sunday.')
 AREA_NOTE = ('Based in Socastee and working mainly across Horry County. For jobs of $500 or more we will travel up to about 100 miles.')
