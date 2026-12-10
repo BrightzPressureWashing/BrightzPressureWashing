@@ -184,6 +184,7 @@ def build():
 <img class="dh-logo" src="{UP}{S['logo']}" alt="Detail Buddy Professional Auto Care logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" fetchpriority="high">
 <h1 id="hero-h">Your car, back to its best.</h1>
 <p class="sub">Car washes, interior and full detailing in {CITY}.</p>
+{SLOGAN_HTML}
 <div class="btnrow">
 <a class="btn btn-sun" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a>
 <a class="btn btn-white" href="contact.html#quote">Get a quote</a>
@@ -378,6 +379,7 @@ f'''{phero('About Detail Buddy', f'Professional auto care in {CITY}.', [('Home',
 <section class="sec"><div class="wrap"><div class="split">
 <div class="reveal"><p class="eyebrow">About us</p><h2>Your car's friendly detailer</h2>
 <p class="lead">Detail Buddy is a professional auto detailing business serving {CITY}. We clean, restore and protect vehicles inside and out, so you get to enjoy a car that looks and feels great.</p>
+<div class="slogan on-light">{SLOGAN_HTML}</div>
 <p class="lead">Call or text {PHONE_DISPLAY} and tell us about your vehicle. We will get back to you with a quote.</p>
 <div class="btnrow" style="margin-top:26px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{IC['phone']}Call {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="contact.html#quote">Get a quote</a></div></div>
 <div class="reveal card pad logo-card"><img src="{UP}{S['logo']}" alt="Detail Buddy logo" width="{S['logo_wh'][0]}" height="{S['logo_wh'][1]}" loading="lazy"></div>
