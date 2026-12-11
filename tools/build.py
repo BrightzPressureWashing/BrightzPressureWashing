@@ -71,6 +71,39 @@ if LAUNCH:
 elif os.path.exists(sm):
     os.remove(sm)
 
+# llms.txt: a plain-language site summary for AI tools. Launch build only (needs absolute URLs).
+llms = os.path.join(ROOT, 'llms.txt')
+if LAUNCH:
+    def L(path, label, note=''):
+        return f'- [{label}]({SITE_URL}/{path})' + (f': {note}' if note else '') + '\n'
+    with open(llms, 'w') as fh:
+        fh.write(
+            '# Brightz and Detail Buddy\n\n'
+            '> Two mobile service businesses in Myrtle Beach, SC, run by the same owner: Brightz (pressure washing) and Detail Buddy (auto detailing). '
+            'Based in Socastee and working mainly across Horry County. Jobs of $500 or more may be done up to about 100 miles away. '
+            'Open Monday to Saturday, 9 am to 7 pm. Closed Sunday. Slogan: "We clean it like we mean it."\n\n'
+            'Prices on the site are starting prices. The final price goes up with the level of dirt and grime and is confirmed before the job starts. Customers pay after the job.\n\n'
+            '## Brightz (pressure washing)\n'
+            + L('pressure-washing/', 'Brightz home')
+            + L('pressure-washing/services.html', 'Services', 'house washing, driveways and walkways, patios and pool decks, fences and decks')
+            + L('pressure-washing/house-washing.html', 'House washing', 'starting prices by home type')
+            + L('pressure-washing/driveway-cleaning.html', 'Driveway and walkway cleaning', 'price depends on size and soil level; heavy soil may need hot water or degreaser')
+            + L('pressure-washing/service-area.html', 'Service area')
+            + L('pressure-washing/book.html', 'Book online')
+            + L('pressure-washing/faq.html', 'FAQ')
+            + '\n## Detail Buddy (auto detailing)\n'
+            + L('detailing/', 'Detail Buddy home')
+            + L('detailing/services.html', 'Services', 'car wash, interior detailing, full detailing, paint protection')
+            + L('detailing/packages.html', 'Packages and starting prices by vehicle size')
+            + L('detailing/book.html', 'Book online')
+            + L('detailing/faq.html', 'FAQ')
+            + '\n## Contact\n'
+            + f'- Phone or text: {common.PHONE_DISPLAY}\n'
+            + L('pressure-washing/contact.html', 'Brightz contact and quote request')
+            + L('detailing/contact.html', 'Detail Buddy contact and quote request'))
+elif os.path.exists(llms):
+    os.remove(llms)
+
 # The pressure washing pages used to live at the root. Keep any shared links working.
 moved = [p.split('/', 1)[1] for p in OUT if p.startswith('pressure-washing/') and not p.endswith('index.html')]
 with open(os.path.join(ROOT, '_redirects'), 'w') as fh:
